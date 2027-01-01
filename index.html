@@ -1,0 +1,3282 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>그린테크 — 나무를 심어, 탄소를 줄입니다</title>
+<meta name="description" content="그린테크 코리아 — 묘목을 기르고 심고 가꾸어 숲을 만들고, 숲이 흡수한 탄소로 사회에 기여하는 회사입니다.">
+<style>
+  :root{
+    color-scheme: light;
+
+    --paper:#F3ECDC;
+    --paper-2:#FBF6EA;
+    --ink:#17251C;
+    --ink-soft:#4B5A4C;
+    --ink-faint:#68735F;
+
+    --forest:#0F2E22;
+    --forest-2:#173F2D;
+    --moss:#2E6444;
+    --leaf:#7FA86D;
+
+    --accent:#B4712F;
+    --accent-ink:#FFF6E8;
+
+    --line:#D8CDB6;
+    --line-soft:#E6DDC9;
+
+    --sky-top:#081810;
+    --sky-mid:#123526;
+    --sky-low:#2B5B3D;
+    --sun:#E9B36A;
+    --ridge-1:#0B2118;
+    --ridge-2:#123323;
+    --ridge-3:#1D4930;
+
+    --ring:#2E6444;
+
+    --display:"Hahmlet","Pretendard",Georgia,serif;
+    --body:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+
+    --radius:18px;
+    --shadow:0 1px 0 rgba(23,37,28,.04), 0 18px 40px -28px rgba(23,37,28,.45);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --paper:#0C1D16;
+      --paper-2:#122A20;
+      --ink:#EDE6D5;
+      --ink-soft:#B3BFAC;
+      --ink-faint:#93A18D;
+
+      --forest:#071710;
+      --forest-2:#0E2B1F;
+      --moss:#7FA86D;
+      --leaf:#5C8B5A;
+
+      --accent:#DFA15E;
+      --accent-ink:#20140A;
+
+      --line:#2A4033;
+      --line-soft:#203428;
+
+      --sky-top:#050F0A;
+      --sky-mid:#0C2419;
+      --sky-low:#1B442E;
+      --sun:#D99A55;
+      --ridge-1:#040D08;
+      --ridge-2:#0A1F15;
+      --ridge-3:#123120;
+
+      --ring:#5C8B5A;
+
+      --shadow:0 1px 0 rgba(0,0,0,.3), 0 18px 40px -28px rgba(0,0,0,.8);
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0;
+    -webkit-tap-highlight-color:transparent;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.75;
+    letter-spacing:-0.01em;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3,p,ol,ul,figure{margin:0}
+  ol,ul{padding:0;list-style:none}
+
+  .wrap{
+    width:min(100% - 2.6rem, 1080px);
+    margin-inline:auto;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    min-height:88svh;
+    display:flex;
+    align-items:flex-end;
+    background:var(--forest);
+    color:#F4EEDD;
+    overflow:hidden;
+    isolation:isolate;
+    padding-bottom:3.2rem;
+    padding-bottom:calc(3.2rem + env(safe-area-inset-bottom));
+  }
+  .scene{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    object-fit:cover;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:
+      linear-gradient(to bottom, rgba(4,12,8,0) 22%, rgba(4,12,8,.45) 56%, rgba(5,14,10,.92) 88%),
+      radial-gradient(120% 60% at 50% 108%, rgba(179,113,47,.18), transparent 70%);
+  }
+  .hero-inner{
+    width:min(100% - 2.6rem, 1080px);
+    margin-inline:auto;
+    padding-top:7rem;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    font-size:.72rem;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:rgba(244,238,221,.72);
+    font-weight:600;
+  }
+  .eyebrow::before{
+    content:"";
+    width:1.8rem;
+    height:1px;
+    background:var(--sun);
+    opacity:.85;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.5rem, 10.5vw, 4.6rem);
+    line-height:1.16;
+    letter-spacing:-0.035em;
+    margin:.9rem 0 0;
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--sun);
+  }
+  .hero p.lede{
+    margin-top:1.4rem;
+    max-width:34rem;
+    color:rgba(244,238,221,.82);
+    font-size:1rem;
+    line-height:1.85;
+  }
+  .hero-actions{
+    margin-top:2.1rem;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:1.1rem 1.4rem;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    min-height:3.15rem;
+    padding:0 1.55rem;
+    border-radius:999px;
+    background:var(--accent);
+    color:var(--accent-ink);
+    font-weight:700;
+    font-size:.98rem;
+    letter-spacing:.01em;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .18s ease, background .18s ease, box-shadow .18s ease;
+    box-shadow:0 12px 26px -16px rgba(0,0,0,.8);
+  }
+  .btn svg{width:1.05rem;height:1.05rem}
+  .btn:active{transform:translateY(1px) scale(.995)}
+  @media (hover:hover){ .btn:hover{background:#c9823a} }
+  .btn-ghost{
+    background:transparent;
+    color:#F4EEDD;
+    border-color:rgba(244,238,221,.4);
+    box-shadow:none;
+    font-weight:600;
+  }
+  @media (hover:hover){ .btn-ghost:hover{background:rgba(244,238,221,.08)} }
+  .hero-tags{
+    margin-top:2.6rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem 1.2rem;
+    font-size:.78rem;
+    letter-spacing:.06em;
+    color:rgba(244,238,221,.6);
+  }
+  .hero-tags span{display:inline-flex;align-items:center;gap:.5rem}
+  .hero-tags span::before{
+    content:"";
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(244,238,221,.45);
+  }
+
+  /* ---------- jump nav ---------- */
+  .jump{
+    background:var(--paper);
+    border-bottom:1px solid var(--line-soft);
+    position:relative;
+    z-index:2;
+  }
+  .jump .wrap{
+    display:flex;
+    align-items:center;
+    gap:1.35rem;
+    padding:.8rem 0;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .jump .wrap::-webkit-scrollbar{display:none}
+  .jump a{
+    flex:none;
+    font-size:.79rem;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    text-decoration:none;
+    white-space:nowrap;
+    border-bottom:1px solid transparent;
+    padding-bottom:1px;
+  }
+  @media (hover:hover){ .jump a:hover{color:var(--moss); border-bottom-color:var(--moss)} }
+
+  /* ---------- shared section bits ---------- */
+  section{position:relative}
+  .band{
+    padding:clamp(4.2rem, 11vw, 7.5rem) 0;
+    background:radial-gradient(120% 70% at 105% 0%, rgba(46,100,68,.055), transparent 62%);
+  }
+  .band + .band{border-top:1px solid var(--line-soft)}
+  .sec-head{max-width:44rem}
+  .sec-no{
+    display:inline-block;
+    font-size:.74rem;
+    font-weight:700;
+    letter-spacing:.3em;
+    color:var(--accent);
+  }
+  .sec-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.7rem, 5.6vw, 2.5rem);
+    line-height:1.3;
+    letter-spacing:-0.03em;
+    margin:.75rem 0 0;
+  }
+  .sec-head p{
+    margin-top:1.1rem;
+    color:var(--ink-soft);
+    font-size:1rem;
+    max-width:38rem;
+  }
+
+  /* ---------- 01 what we do ---------- */
+  .do-grid{
+    margin-top:2.8rem;
+    display:grid;
+    gap:1.1rem;
+    grid-template-columns:1fr;
+  }
+  .do-card{
+    position:relative;
+    padding:1.65rem 1.5rem 1.7rem;
+    background:var(--paper-2);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .do-card .ico{
+    width:44px;height:44px;
+    color:var(--moss);
+    margin-bottom:1rem;
+  }
+  .do-card .ico svg{width:100%;height:100%}
+  .do-card h3{
+    font-family:var(--display);
+    font-size:1.22rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .do-card p{
+    margin-top:.5rem;
+    color:var(--ink-soft);
+    font-size:.94rem;
+    line-height:1.8;
+  }
+  .do-note{
+    margin-top:1.9rem;
+    display:flex;
+    gap:1rem;
+    padding:1.35rem 1.4rem;
+    border-left:2px solid var(--moss);
+    background:linear-gradient(90deg, rgba(46,100,68,.07), rgba(46,100,68,0));
+    border-radius:0 12px 12px 0;
+    color:var(--ink-soft);
+    font-size:.95rem;
+  }
+  .do-note strong{color:var(--ink);font-weight:600}
+
+  /* ---------- 02 why ---------- */
+  .why{overflow:hidden}
+  .rings{
+    position:absolute;
+    top:50%;
+    right:-34%;
+    width:min(120vw, 720px);
+    aspect-ratio:1;
+    transform:translateY(-50%);
+    color:var(--ring);
+    opacity:.13;
+    pointer-events:none;
+    z-index:0;
+  }
+  .why .wrap{position:relative;z-index:1}
+  .pull{
+    margin:2.6rem 0 0;
+    max-width:30ch;
+    font-family:var(--display);
+    font-size:clamp(1.5rem, 5.4vw, 2.15rem);
+    line-height:1.5;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+  }
+  .pull span{color:var(--accent)}
+  .why-grid{
+    margin-top:2.9rem;
+    display:grid;
+    gap:2.2rem;
+    grid-template-columns:1fr;
+  }
+  .why-item h3{
+    font-size:.95rem;
+    font-weight:700;
+    letter-spacing:.02em;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+  }
+  .why-item h3::before{
+    content:"";
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--accent);
+    flex:none;
+  }
+  .why-item p{
+    margin-top:.65rem;
+    color:var(--ink-soft);
+    font-size:.95rem;
+    line-height:1.85;
+  }
+  .why-item p + p{margin-top:.7rem}
+
+  /* ---------- 03 company ---------- */
+  .company{
+    background:radial-gradient(120% 70% at -5% 0%, rgba(180,113,47,.06), transparent 60%);
+  }
+  .axis-grid{
+    margin-top:2.6rem;
+    display:grid;
+    gap:1rem;
+    grid-template-columns:1fr;
+  }
+  .axis{
+    position:relative;
+    padding:1.45rem 1.4rem 1.5rem;
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    background:var(--paper-2);
+    box-shadow:var(--shadow);
+  }
+  .axis-field{
+    border-color:rgba(180,113,47,.3);
+    background:linear-gradient(160deg, rgba(180,113,47,.1), rgba(180,113,47,.015) 58%), var(--paper-2);
+  }
+  .axis-sale{
+    border-color:rgba(46,100,68,.32);
+    background:linear-gradient(160deg, rgba(46,100,68,.1), rgba(46,100,68,.015) 58%), var(--paper-2);
+  }
+  .axis-k{
+    display:inline-block;
+    font-size:.69rem;
+    font-weight:700;
+    letter-spacing:.22em;
+    color:var(--accent);
+  }
+  .axis-sale .axis-k{color:var(--moss)}
+  .axis h3{
+    margin-top:.5rem;
+    font-family:var(--display);
+    font-size:1.24rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .axis p{
+    margin-top:.55rem;
+    color:var(--ink-soft);
+    font-size:.93rem;
+    line-height:1.8;
+  }
+  @media (prefers-color-scheme: dark){
+    .axis-field{background:linear-gradient(160deg, rgba(223,161,94,.13), rgba(223,161,94,.02) 58%), var(--paper-2)}
+    .axis-sale{background:linear-gradient(160deg, rgba(127,168,109,.13), rgba(127,168,109,.02) 58%), var(--paper-2)}
+  }
+
+  .loop{
+    margin-top:2.3rem;
+    padding:1.15rem .95rem 1.15rem;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--paper-2);
+    box-shadow:var(--shadow);
+  }
+  .loop-k{
+    margin-bottom:.4rem;
+    font-size:.69rem;
+    font-weight:700;
+    letter-spacing:.22em;
+    color:var(--ink-faint);
+  }
+  .loop svg{width:100%; height:auto}
+  .loop-wide{display:none}
+  .loop-narrow{display:block}
+  .loop-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem 1.15rem;
+    margin-top:.7rem;
+    padding-top:.85rem;
+    border-top:1px dashed var(--line-soft);
+    font-size:.75rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  .loop-legend span{display:inline-flex; align-items:center; gap:.45rem}
+  .lg-line{width:16px; height:0; border-top:2px solid var(--moss); flex:none}
+  .lg-line.money{border-top-color:var(--accent); border-top-width:2.5px}
+  .lg-zone{
+    width:12px;height:12px;border-radius:4px;flex:none;
+    background:rgba(180,113,47,.16);
+    border:1px solid rgba(180,113,47,.38);
+  }
+  .lg-zone.kr{background:rgba(46,100,68,.16); border-color:rgba(46,100,68,.42)}
+  .loop-notes{
+    margin-top:.9rem;
+    padding-top:.8rem;
+    border-top:1px dashed var(--line-soft);
+    font-size:.77rem;
+    line-height:1.7;
+    color:var(--ink-faint);
+  }
+  .loop-notes p + p{margin-top:.3rem}
+
+  /* ---------- 04 business flow ---------- */
+  .flow{
+    margin-top:2.9rem;
+    display:grid;
+    gap:0;
+    position:relative;
+  }
+  .step{
+    position:relative;
+    padding:1.4rem 0 1.4rem 3.1rem;
+    border-left:1px solid var(--line);
+  }
+  .step::before{
+    content:"";
+    position:absolute;
+    left:-6.5px;
+    top:1.95rem;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--moss);
+  }
+  .step .no{
+    display:block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.24em;
+    color:var(--accent);
+    margin-bottom:.35rem;
+  }
+  .step h3{
+    font-family:var(--display);
+    font-size:1.3rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .step p{
+    margin-top:.45rem;
+    color:var(--ink-soft);
+    font-size:.95rem;
+    max-width:30rem;
+  }
+  .rev{
+    display:inline-block;
+    margin-top:.7rem;
+    padding:.22rem .7rem;
+    border-radius:999px;
+    background:rgba(46,100,68,.1);
+    border:1px solid rgba(46,100,68,.22);
+    color:var(--moss);
+    font-size:.76rem;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  @media (prefers-color-scheme: dark){
+    .rev{background:rgba(127,168,109,.12);border-color:rgba(127,168,109,.28)}
+  }
+  .branch{
+    position:relative;
+    margin-top:1.6rem;
+    margin-left:3.1rem;
+    padding:1.45rem 1.5rem;
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    background:
+      radial-gradient(120% 120% at 0% 0%, rgba(180,113,47,.1), transparent 62%),
+      var(--paper-2);
+  }
+  .branch::before{
+    content:"";
+    position:absolute;
+    left:-3.1rem;
+    top:-1.6rem;
+    width:3.1rem;
+    height:1.6rem;
+    border-left:1px dashed var(--line);
+    border-bottom:1px dashed var(--line);
+    border-bottom-left-radius:0;
+    pointer-events:none;
+  }
+  .branch .no{
+    display:block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.24em;
+    color:var(--accent);
+    margin-bottom:.35rem;
+  }
+  .branch h3{
+    font-family:var(--display);
+    font-size:1.2rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .branch p{
+    margin-top:.5rem;
+    color:var(--ink-soft);
+    font-size:.93rem;
+  }
+  .branch .rev{
+    background:rgba(180,113,47,.12);
+    border-color:rgba(180,113,47,.3);
+    color:var(--accent);
+  }
+  .flow-note{
+    margin-top:1.6rem;
+    color:var(--ink-faint);
+    font-size:.82rem;
+    line-height:1.7;
+  }
+  .grow{
+    display:flex;
+    align-items:flex-start;
+    gap:.45rem;
+    margin-top:.55rem;
+    font-size:.79rem;
+    line-height:1.6;
+    color:var(--ink-faint);
+  }
+  .grow svg{width:14px;height:14px;flex:none;margin-top:.18rem;color:var(--moss)}
+
+  /* ---------- 04 species ---------- */
+  .species{margin-top:2.6rem}
+  .species-k{
+    font-size:.71rem;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .species-grid{
+    margin-top:1rem;
+    display:grid;
+    gap:1rem;
+    grid-template-columns:1fr;
+  }
+  .sp-card{
+    padding:1.4rem 1.3rem 1.35rem;
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    background:var(--paper-2);
+    box-shadow:var(--shadow);
+  }
+  .sp-head{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap}
+  .sp-head h3{font-family:var(--display);font-size:1.2rem;font-weight:600;letter-spacing:-.02em}
+  .sp-tag{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--moss)}
+  .sp-ico{width:36px;height:36px;color:var(--moss);margin-bottom:.75rem}
+  .sp-ico svg{width:100%;height:100%}
+  .sp-card p{margin-top:.55rem;font-size:.89rem;line-height:1.8;color:var(--ink-soft)}
+  .sp-card p b{color:var(--ink);font-weight:600}
+  .sp-card .sp-note{font-size:.75rem;line-height:1.7;color:var(--ink-faint)}
+  .sp-card .sp-note span{display:block;margin-top:.2rem;font-size:.69rem;letter-spacing:.01em}
+  .sp-uses{margin-top:.7rem;display:grid;gap:.4rem}
+  .sp-uses li{
+    display:grid;
+    grid-template-columns:5px auto 1fr;
+    gap:.05rem .5rem;
+    align-items:baseline;
+    font-size:.85rem;
+    line-height:1.6;
+  }
+  .sp-uses li::before{
+    content:"";
+    width:4px;height:4px;
+    border-radius:50%;
+    background:var(--accent);
+    align-self:center;
+  }
+  .sp-uses li b{color:var(--ink);font-weight:600}
+  .sp-uses li span{color:var(--ink-faint);font-size:.78rem}
+
+  /* ---------- 04 revenue ---------- */
+  .revenue{
+    margin-top:2.4rem;
+    padding:1.5rem 1.35rem 1.45rem;
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(180,113,47,.1), transparent 62%),
+      var(--paper-2);
+  }
+  .revenue .rn-k{
+    font-size:.71rem;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .revenue h3{
+    font-family:var(--display);
+    font-size:1.18rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    margin-top:.3rem;
+  }
+  .revenue dl{margin:.95rem 0 0;display:grid;gap:.9rem}
+  .revenue dt{
+    font-size:.87rem;
+    font-weight:700;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+  }
+  .revenue dt::before{
+    content:"";
+    width:5px;height:5px;border-radius:50%;
+    background:var(--accent);flex:none;
+  }
+  .revenue dd{
+    margin:.3rem 0 0 1rem;
+    font-size:.88rem;
+    line-height:1.8;
+    color:var(--ink-soft);
+  }
+  .revenue .small{
+    margin-top:1.1rem;
+    padding-top:.85rem;
+    border-top:1px solid var(--line-soft);
+    font-size:.77rem;
+    line-height:1.7;
+    color:var(--ink-faint);
+  }
+
+  /* ---------- 05 lifetime calculator ---------- */
+  .lifetime{
+    background:
+      radial-gradient(120% 70% at 95% 0%, rgba(180,113,47,.07), transparent 60%),
+      var(--paper);
+  }
+  .calc{
+    margin-top:2.6rem;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--paper-2);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .calc-head{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:1rem;
+    padding:1.3rem 1.25rem 1.35rem;
+    background:
+      radial-gradient(140% 120% at 100% 0%, rgba(46,100,68,.55), transparent 62%),
+      var(--forest);
+    color:#F4EEDD;
+  }
+  .calc-head > div{min-width:0}
+  .calc-k{
+    font-size:.66rem;
+    font-weight:700;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--sun);
+  }
+  .calc-head h3{
+    margin-top:.45rem;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.1rem;
+    line-height:1.45;
+    letter-spacing:-0.02em;
+    max-width:24ch;
+  }
+  .calc-mark{
+    width:62px;
+    height:auto;
+    flex:none;
+    color:rgba(244,238,221,.3);
+    margin-bottom:-.35rem;
+  }
+
+  .calc-body{
+    display:grid;
+    gap:1.7rem;
+    padding:1.3rem 1.15rem 1.25rem;
+  }
+  .calc-side{display:grid;gap:1.2rem;min-width:0}
+  .c-age-row{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem}
+  .c-lbl{font-size:.86rem;font-weight:700;color:var(--ink)}
+  .c-numwrap{display:inline-flex;align-items:baseline;gap:.12rem}
+  .c-num{
+    width:3.6ch;
+    padding:.1rem .05rem .16rem;
+    text-align:right;
+    font:inherit;
+    font-size:1.1rem;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    background:transparent;
+    border:0;
+    border-bottom:1.5px solid var(--line);
+    border-radius:0;
+    -moz-appearance:textfield;
+  }
+  .c-num::-webkit-outer-spin-button,
+  .c-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .c-num:focus{outline:none;border-bottom-color:var(--accent)}
+  .c-numwrap .c-unit{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+
+  .c-range{
+    -webkit-appearance:none;
+    appearance:none;
+    display:block;
+    width:100%;
+    height:26px;
+    margin:.3rem 0 0;
+    background:transparent;
+    cursor:pointer;
+    --fill:66.7%;
+  }
+  .c-range:focus{outline:none}
+  .c-range::-webkit-slider-runnable-track{
+    height:6px;
+    border-radius:999px;
+    background:var(--line-soft);
+    background:linear-gradient(to right, var(--accent) 0 var(--fill), var(--line-soft) var(--fill) 100%);
+  }
+  .c-range::-moz-range-track{
+    height:6px;
+    border-radius:999px;
+    background:var(--line-soft);
+    background:linear-gradient(to right, var(--accent) 0 var(--fill), var(--line-soft) var(--fill) 100%);
+  }
+  .c-range::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:22px;height:22px;
+    margin-top:-8px;
+    border-radius:50%;
+    background:var(--paper-2);
+    border:2px solid var(--accent);
+    box-shadow:0 3px 8px -3px rgba(0,0,0,.45);
+  }
+  .c-range::-moz-range-thumb{
+    width:19px;height:19px;
+    border-radius:50%;
+    background:var(--paper-2);
+    border:2px solid var(--accent);
+    box-shadow:0 3px 8px -3px rgba(0,0,0,.45);
+  }
+  .c-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(180,113,47,.25)}
+  .c-range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(180,113,47,.25)}
+
+  .seg{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:.3rem;
+    padding:.3rem;
+    border-radius:14px;
+    background:rgba(46,100,68,.08);
+    border:1px solid var(--line-soft);
+  }
+  .seg button{
+    -webkit-appearance:none;
+    appearance:none;
+    padding:.5rem .35rem .55rem;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    font:inherit;
+    color:var(--ink-soft);
+    text-align:center;
+    cursor:pointer;
+    line-height:1.25;
+    transition:background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .seg button b{display:block;font-size:.86rem;font-weight:700;letter-spacing:-0.01em;color:inherit}
+  .seg button span{display:block;margin-top:.2rem;font-size:.65rem;font-weight:600;letter-spacing:.01em;color:var(--ink-faint)}
+  .seg button[aria-checked="true"]{
+    background:var(--paper-2);
+    color:var(--ink);
+    box-shadow:0 1px 0 rgba(23,37,28,.04), 0 8px 18px -14px rgba(23,37,28,.6), inset 0 0 0 1px var(--line-soft);
+  }
+  .seg button[aria-checked="true"] span{color:var(--accent)}
+  @media (hover:hover){ .seg button:hover{color:var(--ink)} }
+  @media (prefers-color-scheme: dark){
+    .seg{background:rgba(127,168,109,.1)}
+  }
+
+  .past{padding-top:.1rem}
+  .past-toggle{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    cursor:pointer;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  .past-toggle input{
+    position:absolute;
+    width:1px;height:1px;
+    opacity:0;
+    pointer-events:none;
+  }
+  .sw{
+    position:relative;
+    flex:none;
+    width:36px;height:21px;
+    border-radius:999px;
+    background:var(--line);
+    transition:background .2s ease;
+  }
+  .sw::after{
+    content:"";
+    position:absolute;
+    top:3px;left:3px;
+    width:15px;height:15px;
+    border-radius:50%;
+    background:var(--paper-2);
+    box-shadow:0 1px 2px rgba(0,0,0,.35);
+    transition:transform .2s ease;
+  }
+  .past-toggle input:checked + .sw{background:var(--moss)}
+  .past-toggle input:checked + .sw::after{transform:translateX(15px)}
+  .past-toggle input:focus-visible + .sw{box-shadow:0 0 0 4px rgba(180,113,47,.22)}
+  .past-out{margin-top:1rem;display:grid;gap:.7rem}
+  .past-out[hidden]{display:none}
+  .past-line{font-size:.85rem;line-height:1.75;color:var(--ink-soft)}
+
+  /* ---------- 두 손잡이 막대 ---------- */
+  .c-two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:.75rem;
+    align-items:end;
+  }
+  .c-field{display:grid;gap:.35rem;min-width:0}
+  .c-now .c-numwrap{justify-content:flex-start}
+
+  .dual{
+    position:relative;
+    height:2.6rem;
+    margin:.55rem -.15rem .1rem;
+  }
+  .dual-rail{
+    position:absolute;
+    left:.55rem;
+    right:.55rem;
+    top:50%;
+    height:6px;
+    margin-top:-3px;
+    border-radius:99px;
+    background:rgba(46,100,68,.16);
+    overflow:hidden;
+  }
+  .dual-fill{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:0;
+    width:0;
+    border-radius:99px;
+    background:var(--moss);
+    transition:left .12s linear, width .12s linear;
+  }
+  .dual-in{
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:0;
+    background:none;
+    -webkit-appearance:none;
+    appearance:none;
+    pointer-events:none;
+    z-index:1;
+  }
+  .dual-in:focus{outline:none}
+  .dual-in::-webkit-slider-runnable-track{
+    height:6px;
+    background:transparent;
+    border:none;
+  }
+  .dual-in::-moz-range-track{
+    height:6px;
+    background:transparent;
+    border:none;
+  }
+  .dual-in::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    pointer-events:auto;
+    box-sizing:border-box;
+    width:1.5rem;
+    height:1.5rem;
+    margin-top:-9px;
+    border:2.5px solid var(--moss);
+    border-radius:50%;
+    background:var(--paper-2);
+    box-shadow:0 2px 6px rgba(24,42,31,.18);
+    cursor:grab;
+  }
+  .dual-in::-moz-range-thumb{
+    pointer-events:auto;
+    box-sizing:border-box;
+    width:1.5rem;
+    height:1.5rem;
+    border:2.5px solid var(--moss);
+    border-radius:50%;
+    background:var(--paper-2);
+    box-shadow:0 2px 6px rgba(24,42,31,.18);
+    cursor:grab;
+  }
+  .dual-in:focus-visible::-webkit-slider-thumb{border-color:var(--accent);box-shadow:0 0 0 4px rgba(180,113,47,.22)}
+  .dual-in:focus-visible::-moz-range-thumb{border-color:var(--accent);box-shadow:0 0 0 4px rgba(180,113,47,.22)}
+  #c-age-range{z-index:2}
+
+  /* ---------- 지금 나이 · 지금까지/앞으로 ---------- */
+  .c-now{
+    padding:1.05rem 1.05rem 1.15rem;
+    border:1.5px solid var(--moss);
+    border-radius:14px;
+    background:rgba(46,100,68,.045);
+  }
+  .c-now .c-lbl{font-size:.95rem;letter-spacing:-0.01em}
+  .c-now .c-num-lg{
+    width:3.3ch;
+    padding:.08rem .4rem .12rem;
+    font-size:1.85rem;
+    font-weight:600;
+    letter-spacing:-0.03em;
+    border:1.5px solid var(--moss);
+    border-radius:10px;
+    background:var(--paper-2);
+    color:var(--ink);
+  }
+  .c-now .c-num-lg:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,113,47,.18)}
+  .c-unit-lg{font-size:.92rem !important;font-weight:700;color:var(--ink) !important}
+  .c-hint{
+    margin-top:.55rem;
+    font-size:.72rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  .c-lbl-sm{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+  .c-lbl-note{font-weight:500;color:var(--ink-faint)}
+
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:.9rem;
+    padding-bottom:1.1rem;
+    border-bottom:1px dashed var(--line);
+  }
+  .sp{display:grid;gap:.18rem;min-width:0}
+  .sp + .sp{padding-left:.9rem;border-left:1px solid var(--line-soft)}
+  .sp-k{font-size:.71rem;font-weight:700;letter-spacing:.03em;color:var(--ink-soft)}
+  .sp-v{
+    display:flex;
+    align-items:baseline;
+    gap:.22rem;
+    font-family:var(--display);
+    font-size:clamp(1.65rem, 7.6vw, 2.15rem);
+    font-weight:600;
+    letter-spacing:-0.035em;
+    line-height:1.08;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .sp-v em{font-style:normal;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+  .sp-fut .sp-v{color:var(--accent)}
+  .sp-w{font-size:.7rem;line-height:1.5;color:var(--ink-faint)}
+  .c-mid{
+    margin:-.35rem 0 0;
+    font-size:.75rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  /* ---------- 현실 점검 ---------- */
+  .calc-real{
+    margin-top:1.1rem;
+    padding:1.15rem 1.05rem 1.2rem;
+    border:1.5px solid var(--moss);
+    border-radius:16px;
+    background:rgba(46,100,68,.045);
+  }
+  .real-h{font-family:var(--display);font-size:clamp(1.02rem,4.3vw,1.2rem);font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+  .real-lede{margin-top:.45rem;font-size:.815rem;line-height:1.65;color:var(--ink-soft)}
+
+  .real-steps{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:.5rem;
+    margin:.9rem 0 .2rem;
+  }
+  .rs{
+    padding:.6rem .7rem;
+    border-radius:10px;
+    background:var(--paper-2);
+    border:1px solid var(--line-soft);
+  }
+  .rs-full{grid-column:1 / -1;border-color:var(--moss);background:rgba(46,100,68,.08)}
+  .rs-pct{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--moss)}
+  .rs-val{margin-top:.1rem;font-size:.8rem;font-weight:600;color:var(--ink);line-height:1.4}
+  .rs-w{margin-top:.15rem;font-size:.7rem;color:var(--ink-faint);line-height:1.45}
+
+  .real-faq{margin-top:.9rem;display:grid;gap:.75rem}
+  .rq{padding-top:.75rem;border-top:1px dashed var(--line)}
+  .rq-p,.rq-s{margin:0;font-size:.78rem;line-height:1.65;color:var(--ink-soft)}
+  .rq-p{font-weight:600;color:var(--ink)}
+  .rq-p b,.rq-s b{
+    display:inline-block;
+    margin-right:.4rem;
+    padding:.05rem .38rem;
+    border-radius:5px;
+    font-size:.66rem;
+    font-weight:700;
+    vertical-align:1px;
+  }
+  .rq-p b{background:rgba(180,113,47,.14);color:#8a5620}
+  .rq-s b{background:rgba(46,100,68,.13);color:var(--moss)}
+  .rq-s{margin-top:.3rem}
+
+  .cycle{
+    display:inline-flex;
+    gap:.3rem;
+    margin:.6rem 0 .1rem;
+    padding:.22rem;
+    border-radius:99px;
+    background:rgba(46,100,68,.1);
+  }
+  .cycle button{
+    padding:.3rem .85rem;
+    border:0;
+    border-radius:99px;
+    background:none;
+    font-family:inherit;
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .cycle button[aria-checked="true"]{
+    background:var(--paper-2);
+    color:var(--moss);
+    box-shadow:0 1px 4px rgba(24,42,31,.12);
+  }
+
+  /* ---------- 나무 심기 계산 ---------- */
+  .plant{
+    padding:.9rem 1rem 1rem;
+    border:1.5px solid var(--moss);
+    border-radius:14px;
+    background:rgba(46,100,68,.05);
+  }
+  .plant-h{font-size:.8rem;font-weight:700;line-height:1.5;color:var(--ink)}
+  .plant-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.8rem;
+    margin:.55rem 0 .1rem;
+    flex-wrap:wrap;
+  }
+  .plant-numwrap{display:inline-flex;align-items:baseline;gap:.3rem}
+  .plant-numwrap .c-num{width:6.2ch;font-size:1.5rem;font-weight:600;text-align:right}
+  .plant-v{
+    display:inline-flex;
+    align-items:baseline;
+    gap:.25rem;
+    font-family:var(--display);
+    font-size:clamp(1.4rem, 6.5vw, 1.8rem);
+    font-weight:600;
+    letter-spacing:-0.03em;
+    color:var(--moss);
+  }
+  .plant-v em{font-style:normal;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+  .plant-w{margin-top:.35rem;font-size:.72rem;line-height:1.55;color:var(--ink-soft)}
+
+  .ct-fal{
+    border:1px solid var(--moss);
+    border-radius:10px;
+    background:rgba(46,100,68,.05);
+    padding:.6rem .7rem;
+  }
+  .ct-h{font-size:.71rem;font-weight:700;letter-spacing:.03em;color:var(--ink-soft)}
+
+  .calc-out{display:grid;gap:1.3rem;min-width:0}
+  .co-k{font-size:.67rem;font-weight:700;letter-spacing:.2em;color:var(--accent)}
+  .co-big{
+    display:flex;
+    align-items:baseline;
+    gap:.4rem;
+    margin-top:.2rem;
+    font-family:var(--display);
+    line-height:1;
+  }
+  .co-big output{
+    font-size:clamp(3rem, 15vw, 4.2rem);
+    font-weight:600;
+    letter-spacing:-0.045em;
+    font-variant-numeric:tabular-nums;
+  }
+  .co-big em{font-style:normal;font-family:var(--body);font-size:.95rem;font-weight:600;color:var(--ink-soft)}
+  .co-form{margin-top:.5rem;font-size:.75rem;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+  .ct{display:grid;gap:.9rem;padding-top:1rem;border-top:1px dashed var(--line)}
+  .ct-row{display:grid;gap:.1rem}
+  .ct-k{font-size:.74rem;font-weight:600;line-height:1.55;color:var(--ink-soft)}
+  .ct-v{
+    font-family:var(--display);
+    font-size:1.45rem;
+    font-weight:600;
+    letter-spacing:-0.03em;
+    line-height:1.25;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .ct-v small{font-family:var(--body);font-size:.76rem;font-weight:600;letter-spacing:0;color:var(--ink-soft);margin-left:.2rem}
+  .ct-w{font-size:.72rem;color:var(--ink-faint)}
+  .ct-w:empty{display:none}
+
+  .grove{margin-top:.1rem}
+  .grove-plot{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:1px;
+    min-height:50px;
+    padding:.2rem 0 .05rem;
+    border-bottom:1.5px solid var(--line);
+  }
+  .grove-plot svg{
+    height:var(--h,32px);
+    width:auto;
+    flex:none;
+    color:var(--moss);
+    transform-origin:50% 100%;
+    animation:treeIn .5s cubic-bezier(.2,.9,.28,1) both;
+    animation-delay:var(--d,0ms);
+  }
+  @keyframes treeIn{
+    from{opacity:0;transform:translateY(5px) scale(.55)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  .grove-k{margin-top:.55rem;font-size:.72rem;line-height:1.6;color:var(--ink-faint)}
+
+  .calc-notes{
+    display:grid;
+    gap:.55rem;
+    margin-top:.1rem;
+    padding-top:1rem;
+    border-top:1px solid var(--line-soft);
+    font-size:.75rem;
+    line-height:1.75;
+    color:var(--ink-faint);
+  }
+  .calc-notes .src{font-size:.71rem}
+
+  .sr-only{
+    position:absolute;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  /* ---------- 06 risk notice ---------- */
+  .risk{
+    margin-top:2.8rem;
+    padding:1.35rem 1.25rem 1.25rem;
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    background:var(--paper-2);
+  }
+  .risk-k{font-size:.69rem;font-weight:700;letter-spacing:.22em;color:var(--ink-faint)}
+  .risk h3{margin-top:.4rem;font-family:var(--display);font-size:1.12rem;font-weight:600;letter-spacing:-.02em}
+  .risk-list{margin-top:.9rem;display:grid;gap:.6rem;counter-reset:risk;list-style:none;padding:0}
+  .risk-list li{position:relative;padding-left:1.55rem;font-size:.81rem;line-height:1.75;color:var(--ink-soft)}
+  .risk-list li::before{
+    counter-increment:risk;
+    content:counter(risk);
+    position:absolute;
+    left:0;top:.2rem;
+    width:1.05rem;height:1.05rem;
+    border-radius:50%;
+    background:rgba(46,100,68,.11);
+    color:var(--moss);
+    font-size:.6rem;font-weight:700;
+    display:grid;place-items:center;
+    line-height:1;
+  }
+  @media (prefers-color-scheme: dark){
+    .risk-list li::before{background:rgba(127,168,109,.16)}
+  }
+  .risk-note{
+    margin-top:1rem;
+    padding-top:.8rem;
+    border-top:1px dashed var(--line-soft);
+    font-size:.72rem;
+    line-height:1.7;
+    color:var(--ink-faint);
+  }
+
+  /* ---------- 07 contact ---------- */
+  .contact{
+    background:var(--forest);
+    color:#F4EEDD;
+    padding:clamp(3.8rem, 10vw, 6.5rem) 0 2.6rem;
+    padding-bottom:calc(2.6rem + env(safe-area-inset-bottom));
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:"";
+    position:absolute;
+    left:50%; bottom:-55%;
+    width:min(160vw, 900px);
+    aspect-ratio:1;
+    transform:translateX(-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(233,179,106,.16), transparent 62%);
+    pointer-events:none;
+  }
+  .contact .wrap{position:relative}
+  .contact .sec-no{color:var(--sun)}
+  .contact h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.75rem, 6vw, 2.6rem);
+    line-height:1.35;
+    letter-spacing:-0.03em;
+    margin-top:.7rem;
+    max-width:20ch;
+  }
+  .contact .lead{
+    margin-top:1.1rem;
+    color:rgba(244,238,221,.78);
+    max-width:34rem;
+    font-size:.98rem;
+  }
+  .contact-grid{
+    margin-top:2.6rem;
+    display:grid;
+    gap:2.2rem;
+    grid-template-columns:1fr;
+  }
+  .info dl{margin:0;display:grid;gap:1rem}
+  .info dt{
+    font-size:.72rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(244,238,221,.62);
+    font-weight:600;
+  }
+  .info dd{margin:.2rem 0 0;font-size:1rem;color:rgba(244,238,221,.92);line-height:1.6}
+  .info dd a{
+    text-decoration:none;
+    border-bottom:1px solid rgba(244,238,221,.3);
+    padding-bottom:1px;
+  }
+  @media (hover:hover){ .info dd a:hover{border-bottom-color:rgba(244,238,221,.75)} }
+  .contact-card{
+    padding:1.7rem 1.5rem;
+    border:1px solid rgba(244,238,221,.16);
+    border-radius:var(--radius);
+    background:linear-gradient(160deg, rgba(244,238,221,.07), rgba(244,238,221,.02));
+  }
+  .contact-card p{
+    color:rgba(244,238,221,.75);
+    font-size:.94rem;
+    line-height:1.8;
+  }
+  .contact-card .btn{
+    margin-top:1.3rem;
+    width:100%;
+    justify-content:center;
+  }
+  .contact-card small{
+    display:block;
+    margin-top:.85rem;
+    color:rgba(244,238,221,.58);
+    font-size:.76rem;
+    line-height:1.6;
+  }
+  .footer{
+    margin-top:3.2rem;
+    padding-top:1.5rem;
+    border-top:1px solid rgba(244,238,221,.14);
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem 1.4rem;
+    justify-content:space-between;
+    color:rgba(244,238,221,.62);
+    font-size:.78rem;
+    letter-spacing:.02em;
+  }
+  .footer .brand{
+    font-family:var(--display);
+    color:rgba(244,238,221,.72);
+    letter-spacing:.02em;
+  }
+
+  /* ---------- 05 signup ---------- */
+  .signup{
+    background:
+      radial-gradient(120% 60% at 0% 0%, rgba(46,100,68,.07), transparent 58%);
+  }
+  .signup-grid{display:grid;gap:2.3rem;grid-template-columns:1fr}
+  .grow-facts{margin-top:1.9rem;display:grid;gap:.7rem}
+  .grow-facts li{
+    display:flex;
+    align-items:center;
+    gap:.9rem;
+    padding:.72rem .95rem;
+    border-left:2px solid var(--moss);
+    border-radius:0 10px 10px 0;
+    background:linear-gradient(90deg, rgba(46,100,68,.08), rgba(46,100,68,0));
+  }
+  .grow-facts .y{
+    font-family:var(--display);
+    font-size:1.45rem;
+    line-height:1;
+    color:var(--moss);
+    min-width:2.5rem;
+  }
+  .grow-facts .l{font-size:.83rem;line-height:1.55;color:var(--ink-soft)}
+  .signup-fine{
+    margin-top:1.5rem;
+    font-size:.79rem;
+    line-height:1.7;
+    color:var(--ink-faint);
+    max-width:26rem;
+  }
+
+  .form-card{
+    position:relative;
+    padding:1.45rem 1.2rem 1.35rem;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .form-card + .form-card{margin-top:1.2rem}
+  [hidden]{display:none !important}
+  .form-head{
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    padding-bottom:.9rem;
+    border-bottom:1px dashed var(--line);
+  }
+  .form-head svg{width:26px;height:26px;color:var(--moss);flex:none}
+  .form-head .fh-t{
+    font-family:var(--display);
+    font-size:1.05rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    line-height:1.4;
+  }
+  .form-head .fh-s{font-size:.73rem;line-height:1.5;color:var(--ink-faint)}
+
+  .field{margin-top:1.05rem}
+  .field > .lbl{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:.6rem;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:.01em;
+    color:var(--ink);
+  }
+  .lbl .opt{font-weight:500;font-size:.72rem;letter-spacing:0;color:var(--ink-faint)}
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field input[type="email"],
+  .field input[type="number"],
+  .field select,
+  .field textarea{
+    display:block;
+    width:100%;
+    margin-top:.4rem;
+    padding:.72rem .85rem;
+    font:inherit;
+    font-size:1rem;
+    line-height:1.5;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field select{
+    -webkit-appearance:menulist;
+    appearance:auto;
+    padding-right:.6rem;
+  }
+  .field input::placeholder{color:var(--ink-faint);opacity:.7}
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:none;
+    border-color:var(--moss);
+    box-shadow:0 0 0 3px rgba(46,100,68,.16);
+  }
+  .count-hint{
+    margin-top:.45rem;
+    font-size:.78rem;
+    line-height:1.6;
+    color:var(--moss);
+    font-weight:600;
+  }
+  .count-hint:empty{display:none}
+
+  .species{display:grid;gap:.6rem;margin-top:.45rem}
+  .species label{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    gap:.85rem;
+    padding:.9rem .95rem;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--paper);
+    cursor:pointer;
+    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .species input{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    opacity:0;
+    cursor:pointer;
+  }
+  .species .t-ico{width:32px;height:32px;flex:none;color:var(--moss);margin-top:.1rem}
+  .species .t-body{min-width:0}
+  .species .t-name{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.4rem;
+    font-weight:700;
+    font-size:.94rem;
+    color:var(--ink);
+  }
+  .species .t-name .yr{
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    padding:.08rem .45rem;
+    border-radius:999px;
+    background:rgba(46,100,68,.12);
+    color:var(--moss);
+  }
+  .species .t-desc{
+    display:block;
+    margin-top:.3rem;
+    font-size:.78rem;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .species label.is-on{
+    border-color:var(--moss);
+    box-shadow:inset 0 0 0 1px var(--moss);
+    background:linear-gradient(160deg, rgba(46,100,68,.09), rgba(46,100,68,.015)), var(--paper);
+  }
+  @media (prefers-color-scheme: dark){
+    .species .t-name .yr{background:rgba(127,168,109,.16)}
+    .species label.is-on{
+      background:linear-gradient(160deg, rgba(127,168,109,.15), rgba(127,168,109,.03)), var(--paper);
+    }
+  }
+
+  .consent{
+    margin-top:1.2rem;
+    padding:.9rem .95rem;
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    background:var(--paper);
+  }
+  .consent .c-t{font-size:.75rem;font-weight:700;color:var(--ink)}
+  .consent ul{margin:.4rem 0 0;display:grid;gap:.12rem}
+  .consent li{font-size:.73rem;line-height:1.6;color:var(--ink-faint)}
+  .consent label.check{
+    display:flex;
+    align-items:flex-start;
+    gap:.55rem;
+    margin-top:.65rem;
+    padding-top:.65rem;
+    border-top:1px dashed var(--line-soft);
+    font-size:.84rem;
+    font-weight:600;
+    line-height:1.5;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .consent input[type="checkbox"]{
+    width:1.05rem;
+    height:1.05rem;
+    margin:.15rem 0 0;
+    flex:none;
+    accent-color:var(--moss);
+  }
+
+  .signup-form button.btn{
+    width:100%;
+    justify-content:center;
+    margin-top:1.2rem;
+    border:0;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .signup-form button.btn[disabled]{opacity:.6;cursor:default;transform:none}
+  .form-status{
+    margin-top:.8rem;
+    font-size:.8rem;
+    line-height:1.65;
+    color:var(--accent);
+  }
+  .form-status:empty{display:none}
+
+  .receipt{
+    display:grid;
+    gap:1.15rem;
+    padding:1.7rem 1.35rem 1.5rem;
+    border:1px solid rgba(46,100,68,.4);
+    border-radius:var(--radius);
+    background:
+      radial-gradient(120% 100% at 0% 0%, rgba(46,100,68,.1), transparent 62%),
+      var(--paper-2);
+    box-shadow:var(--shadow);
+  }
+  .stamp{
+    width:5.2rem;
+    height:5.2rem;
+    border-radius:50%;
+    border:2px solid var(--moss);
+    color:var(--moss);
+    display:grid;
+    place-items:center;
+    font-family:var(--display);
+    font-size:.95rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    transform:rotate(-7deg);
+    opacity:.92;
+  }
+  .receipt h3{
+    font-family:var(--display);
+    font-size:1.3rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .receipt .r-sum{margin-top:.35rem;font-size:.92rem;line-height:1.75;color:var(--ink-soft)}
+  .receipt dl{
+    margin:0;
+    padding-top:1rem;
+    border-top:1px dashed var(--line);
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:.45rem 1rem;
+    align-items:baseline;
+  }
+  .receipt dt{
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .receipt dd{margin:0;font-size:.89rem;line-height:1.6;color:var(--ink)}
+  .receipt .r-note{font-size:.78rem;line-height:1.7;color:var(--ink-faint)}
+  .linkbtn{
+    justify-self:start;
+    padding:0;
+    background:none;
+    border:0;
+    border-bottom:1px solid var(--line);
+    font:inherit;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:760px){
+    body{font-size:18px}
+    .wrap, .hero-inner{width:min(100% - 5rem, 1080px)}
+    .hero{min-height:86vh; min-height:86svh; align-items:center; padding-bottom:5rem}
+    .hero-inner{padding-top:6rem}
+    .hero p.lede{font-size:1.06rem}
+    .do-grid{grid-template-columns:repeat(3,1fr); gap:1.3rem}
+    .do-card{padding:1.9rem 1.7rem 2rem}
+    .why-grid{grid-template-columns:repeat(3,1fr); gap:2.4rem}
+    .pull{max-width:26ch}
+    .rings{right:-12%; width:640px; opacity:.16}
+
+    .flow{
+      grid-template-columns:repeat(3,1fr);
+      gap:0 1.2rem;
+      border-top:1px solid var(--line);
+    }
+    .step{
+      border-left:0;
+      padding:1.6rem 0 0;
+      border-top:1px solid transparent;
+    }
+    .step::before{
+      left:0; top:-6.5px;
+    }
+    .step + .step{padding-left:.2rem}
+    .branch::before{content:none}
+    .branch{
+      grid-column:1 / -1;
+      margin:2.4rem 0 0;
+      display:grid;
+      grid-template-columns:1fr 2fr;
+      gap:.4rem 2rem;
+      align-items:start;
+      padding:1.6rem 1.8rem;
+    }
+    .branch .no{grid-column:1; margin:0}
+    .branch h3{grid-column:1}
+    .branch p{grid-column:2; grid-row:1 / span 2; margin-top:0; align-self:center}
+    .branch .rev{grid-column:1; justify-self:start}
+    .signup-grid{grid-template-columns:.9fr 1.1fr; gap:3.2rem; align-items:start}
+    .signup-intro{position:sticky; top:2.4rem}
+    .form-card{padding:1.8rem 1.6rem 1.6rem}
+    .revenue{padding:1.8rem 1.7rem}
+    .contact-grid{grid-template-columns:1.1fr .9fr; gap:3rem; align-items:start}
+    .contact-card{padding:2rem}
+    .info dl{grid-template-columns:1fr 1fr; gap:1.4rem 2rem}
+
+    .axis-grid{grid-template-columns:1fr 1fr; gap:1.3rem}
+    .species-grid{grid-template-columns:1fr 1fr; gap:1.3rem}
+    .risk{padding:1.6rem 1.7rem 1.55rem}
+    .calc-head{padding:1.5rem 1.7rem 1.55rem}
+    .calc-head h3{font-size:1.32rem}
+    .calc-mark{width:92px}
+    .calc-body{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:1.6rem 2.6rem; padding:1.6rem 1.7rem 1.5rem; align-items:start}
+    .calc-notes{grid-column:1 / -1}
+    .calc-side{gap:1.35rem}
+    .co-big output{font-size:clamp(3.4rem, 5.6vw, 4.4rem)}
+    .ct{grid-template-columns:1fr 1fr; gap:1.5rem}
+    .calc-body .ct{padding-top:1.1rem}
+    .grove-plot{min-height:64px}
+    .loop{padding:1.5rem 1.5rem 1.3rem}
+    .loop-wide{display:block}
+    .loop-narrow{display:none}
+  }
+
+ @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" style="stop-color:var(--sky-top)"/>
+        <stop offset="55%" style="stop-color:var(--sky-mid)"/>
+        <stop offset="100%" style="stop-color:var(--sky-low)"/>
+      </linearGradient>
+      <radialGradient id="sunglow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:var(--sun);stop-opacity:.55"/>
+        <stop offset="45%" style="stop-color:var(--sun);stop-opacity:.16"/>
+        <stop offset="100%" style="stop-color:var(--sun);stop-opacity:0"/>
+      </radialGradient>
+      <path id="fir" d="M12 0 L19 15 H15.5 L22 29 H17 L24 43 H0 L7 29 H1.5 L8 15 H5 Z"/>
+    </defs>
+
+    <rect width="440" height="320" fill="url(#sky)"/>
+    <circle cx="300" cy="96" r="96" fill="url(#sunglow)"/>
+    <circle cx="300" cy="96" r="30" style="fill:var(--sun)" opacity=".62"/>
+
+    <g style="fill:var(--ridge-3)" opacity=".55">
+      <use href="#fir" transform="translate(4 206) scale(.95)"/>
+      <use href="#fir" transform="translate(38 200) scale(1.12)"/>
+      <use href="#fir" transform="translate(76 208) scale(.86)"/>
+      <use href="#fir" transform="translate(108 198) scale(1.2)"/>
+      <use href="#fir" transform="translate(148 207) scale(.92)"/>
+      <use href="#fir" transform="translate(182 201) scale(1.06)"/>
+      <use href="#fir" transform="translate(218 209) scale(.88)"/>
+      <use href="#fir" transform="translate(252 199) scale(1.15)"/>
+      <use href="#fir" transform="translate(292 207) scale(.9)"/>
+      <use href="#fir" transform="translate(326 200) scale(1.1)"/>
+      <use href="#fir" transform="translate(364 208) scale(.94)"/>
+      <use href="#fir" transform="translate(398 199) scale(1.16)"/>
+      <use href="#fir" transform="translate(430 206) scale(.9)"/>
+    </g>
+
+    <g style="fill:var(--ridge-2)" opacity=".85">
+      <use href="#fir" transform="translate(-14 236) scale(1.7)"/>
+      <use href="#fir" transform="translate(28 228) scale(2)"/>
+      <use href="#fir" transform="translate(84 238) scale(1.6)"/>
+      <use href="#fir" transform="translate(122 230) scale(1.9)"/>
+      <use href="#fir" transform="translate(176 240) scale(1.55)"/>
+      <use href="#fir" transform="translate(214 229) scale(1.95)"/>
+      <use href="#fir" transform="translate(268 238) scale(1.65)"/>
+      <use href="#fir" transform="translate(308 231) scale(1.85)"/>
+      <use href="#fir" transform="translate(360 239) scale(1.6)"/>
+      <use href="#fir" transform="translate(398 230) scale(1.95)"/>
+      <use href="#fir" transform="translate(440 238) scale(1.7)"/>
+    </g>
+
+    <g style="fill:var(--ridge-1)">
+      <use href="#fir" transform="translate(-30 272) scale(2.7)"/>
+      <use href="#fir" transform="translate(38 264) scale(3)"/>
+      <use href="#fir" transform="translate(116 274) scale(2.6)"/>
+      <use href="#fir" transform="translate(186 266) scale(2.9)"/>
+      <use href="#fir" transform="translate(264 275) scale(2.55)"/>
+      <use href="#fir" transform="translate(330 265) scale(2.95)"/>
+      <use href="#fir" transform="translate(410 274) scale(2.65)"/>
+      <rect x="0" y="308" width="440" height="12"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="eyebrow">그린테크 코리아 · Forest &amp; Carbon</p>
+    <h1>나무를 심어,<br><em>탄소를 줄입니다</em></h1>
+    <p class="lede">그린테크는 묘목을 기르고, 심고, 가꾸어 숲을 만듭니다.<br>자라는 나무가 탄소를 머금고, 그렇게 만들어진 숲이 오래 남도록 돌보는 회사입니다.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#contact">
+        문의하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#lifetime">내 탄소 계산하기</a>
+    </div>
+    <div class="hero-tags">
+      <span>묘목 생산</span>
+      <span>조림 · 숲 관리</span>
+      <span>목재</span>
+      <span>산림탄소상쇄</span>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="페이지 안내">
+  <div class="wrap">
+    <a href="#lifetime">평생 계산</a>
+    <a href="#company">회사 소개</a>
+    <a href="#business">사업 구조</a>
+    <a href="#signup">나무 신청</a>
+    <a href="#contact">문의</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="band lifetime" id="lifetime">
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:0;top:0"><defs><path id="lc-fir" d="M12 0 L19 15 H15.5 L22 29 H17 L24 43 H0 L7 29 H1.5 L8 15 H5 Z"/></defs></svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2>내가 평생 내보내는 탄소,<br>몇 그루면 될까요</h2>
+        <p>막대 하나에 손잡이가 둘입니다. 왼쪽 손잡이로 지금 나이를, 오른쪽 손잡이로 몇 살까지 살지를 정하시면 됩니다. 나무의 흡수량은 세는 기준에 따라 크게 달라지므로, 두 가지 기준을 같이 보여 드립니다.</p>
+      </div>
+
+      <div class="calc" id="calc">
+        <div class="calc-head">
+          <div>
+            <p class="calc-k">평생 탄소 계산기</p>
+            <h3>태어나서 지금까지, 지금부터 죽을 때까지 — 두 가지로 나눠 보여 드립니다</h3>
+          </div>
+          <svg class="calc-mark" viewBox="0 0 96 50" aria-hidden="true" focusable="false">
+            <g fill="currentColor">
+              <use href="#lc-fir" transform="translate(2 6) scale(1)"/>
+              <use href="#lc-fir" transform="translate(30 1) scale(1.12)"/>
+              <use href="#lc-fir" transform="translate(62 9) scale(.9)"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="calc-body">
+          <div class="calc-side">
+            <div class="c-now">
+              <div class="c-two">
+                <div class="c-field">
+                  <span class="c-lbl" id="c-now-lbl">지금 나이</span>
+                  <span class="c-numwrap">
+                    <input class="c-num c-num-lg" id="c-now" type="number" min="0" max="120" step="1" value="50" inputmode="numeric" aria-labelledby="c-now-lbl">
+                    <span class="c-unit c-unit-lg">세</span>
+                  </span>
+                </div>
+                <div class="c-field">
+                  <span class="c-lbl c-lbl-sm" id="c-age-lbl">기대 수명</span>
+                  <span class="c-numwrap">
+                    <input class="c-num c-num-sm" id="c-age-num" type="number" min="0" max="120" step="1" value="80" inputmode="numeric" aria-labelledby="c-age-lbl">
+                    <span class="c-unit">세</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="dual" id="c-dual">
+                <div class="dual-rail" aria-hidden="true">
+                  <i class="dual-fill" id="c-dual-fill"></i>
+                </div>
+                <input class="dual-in" id="c-now-range" type="range" min="0" max="120" step="1" value="50" aria-labelledby="c-now-lbl" aria-valuetext="지금 나이 50세">
+                <input class="dual-in" id="c-age-range" type="range" min="0" max="120" step="1" value="80" aria-labelledby="c-age-lbl" aria-valuetext="기대 수명 80세">
+              </div>
+
+              <p class="c-hint">막대의 두 손잡이를 움직이면 지금 나이와 기대 수명이 함께 바뀝니다. 숫자를 눌러 직접 넣셔도 됩니다.</p>
+            </div>
+
+            <div class="seg" role="radiogroup" aria-label="배출 기준">
+              <button type="button" role="radio" aria-checked="false" data-basis="breath"><b>호흡만</b><span>하루 약 1kg</span></button>
+              <button type="button" role="radio" aria-checked="true" data-basis="life"><b>생활 전체</b><span>운전·전기·먹거리 포함</span></button>
+            </div>
+          </div>
+
+          <div class="calc-out">
+            <div class="split">
+              <div class="sp">
+                <p class="sp-k">태어나서 지금까지 · <span id="c-past-yrs">50</span>년</p>
+                <p class="sp-v"><output id="c-past-ton" for="c-now c-age-num">570</output><em>톤</em></p>
+                <p class="sp-w" id="c-past-tree">나무 약 4,000그루</p>
+              </div>
+              <div class="sp sp-fut">
+                <p class="sp-k">지금부터 <span id="c-life-lbl">80</span>세까지 · <span id="c-fut-yrs">30</span>년</p>
+                <p class="sp-v"><output id="c-fut-ton" for="c-now c-age-num">342</output><em>톤</em></p>
+                <p class="sp-w" id="c-fut-tree">나무 약 2,400그루</p>
+              </div>
+            </div>
+
+            <p class="c-mid" id="c-mid">둘을 합치면 평생 약 912톤입니다.</p>
+
+            <div class="ct">
+              <p class="ct-h">이만큼을 나무로 상쇄하려면</p>
+              <div class="ct-row">
+                <p class="ct-k">나무가 60년 사는 동안 흡수하는 양 기준 · 한 그루 약 140.9kg</p>
+                <p class="ct-v">약 <output id="c-tree-life" for="c-now c-age-num">6,500</output><small>그루</small></p>
+                <p class="ct-w" id="c-tree-life-w">약 6천5백 그루</p>
+              </div>
+              <div class="ct-row ct-fal">
+                <p class="ct-k">그린테크가 심는 나무 한 그루(팔카타)가 <span class="c-cycle-txt">10년</span> 자라는 동안 흡수하는 양 기준 · 약 <span class="c-cycle-kg">320kg</span></p>
+                <p class="ct-v">약 <output id="c-tree-fal" for="c-now c-age-num">10,000</output><small>그루</small></p>
+                <p class="ct-w" id="c-tree-fal-w">약 1만 그루 · 8헥타르</p>
+              </div>
+              <div class="ct-row">
+                <p class="ct-k">30년생 소나무의 1년 흡수량 기준 · 한 그루 6.6kg</p>
+                <p class="ct-v">약 <output id="c-tree-year" for="c-now c-age-num">138,000</output><small>그루</small></p>
+                <p class="ct-w" id="c-tree-year-w">약 13만 8천 그루</p>
+              </div>
+            </div>
+
+            <div class="plant">
+              <p class="plant-h">나무를 몇 그루 심으면, 몇 년 뒤 얼마나 흡수할까요</p>
+              <div class="cycle" role="radiogroup" aria-label="벌목 주기">
+                <button type="button" role="radio" aria-checked="false" data-cycle="5">5년</button>
+                <button type="button" role="radio" aria-checked="false" data-cycle="8">8년</button>
+                <button type="button" role="radio" aria-checked="true" data-cycle="10">10년</button>
+              </div>
+              <div class="plant-row">
+                <span class="plant-numwrap">
+                  <input class="c-num" id="c-plant" type="number" min="0" max="1000000" step="10" value="100" inputmode="numeric" aria-label="심는 나무 그루 수">
+                  <span class="c-unit">그루</span>
+                </span>
+                <p class="plant-v"><span id="c-cycle-lbl">10년</span> 뒤 약 <output id="c-plant-ton" for="c-plant">32</output><em>톤</em></p>
+              </div>
+              <input class="c-range" id="c-plant-range" type="range" min="0" max="20000" step="10" value="100" aria-label="심는 나무 그루 수" style="--fill:0.5%">
+              <p class="plant-w" id="c-plant-w">평생 배출량의 약 1% · 0.08헥타르</p>
+            </div>
+
+            <div class="grove">
+              <div class="grove-plot" id="c-grove" aria-hidden="true"></div>
+              <p class="grove-k" id="c-grove-k">그림의 나무 한 그루가 실제 500그루를 뜻합니다.</p>
+            </div>
+          </div>
+
+          <div class="calc-real">
+            <p class="real-h">현실 점검 — 전부를 한 번에 덮을 수는 없습니다</p>
+            <p class="real-lede" id="c-real-lede">평생 배출량을 100% 덮으려면 나무 약 1만 그루(8.1헥타르)가 필요합니다. 그만큼을 한 해에 심기는 어려우니, 10%·30%씩 나눠서 시작하는 편이 현실적입니다.</p>
+
+            <div class="real-steps">
+              <div class="rs">
+                <p class="rs-pct">10%</p>
+                <p class="rs-val" id="c-rs-10">약 1,013그루 · 0.8헥타르</p>
+                <p class="rs-w">평생 912톤 중 91톤</p>
+              </div>
+              <div class="rs">
+                <p class="rs-pct">30%</p>
+                <p class="rs-val" id="c-rs-30">약 3,040그루 · 2.4헥타르</p>
+                <p class="rs-w">평생 912톤 중 274톤</p>
+              </div>
+              <div class="rs rs-full">
+                <p class="rs-pct">100%</p>
+                <p class="rs-val" id="c-rs-100">약 10,133그루 · 8.1헥타르</p>
+                <p class="rs-w">평생 912톤 전부</p>
+              </div>
+            </div>
+
+            <div class="real-faq">
+              <div class="rq">
+                <p class="rq-p"><b>문제</b>5년 뒤 벌목하면 그 탄소는 다시 나오지 않나요?</p>
+                <p class="rq-s"><b>해결</b>베어낸 나무가 합판·건축재로 오래 쓰이면 탄소는 목재 안에 남습니다. 벌목한 땅에는 곧바로 다시 심어 다음 나무가 이어받습니다. 다만 목재를 연료로 태우면 그만큼 다시 나오므로, 용도를 건축재 쪽에 두고 재조림을 조건으로 삼는 것이 핵심입니다.</p>
+              </div>
+              <div class="rq">
+                <p class="rq-p"><b>문제</b>100%를 덮을 땅이 없습니다.</p>
+                <p class="rq-s"><b>해결</b>처음부터 다 덮을 필요는 없습니다. 100그루(약 9톤, 평생 배출량의 1%)부터 시작해 매년 조금씩 늘리는 방식이면, 땅도 비용도 감당할 수 있는 범위에서 유지됩니다.</p>
+              </div>
+              <div class="rq">
+                <p class="rq-p"><b>문제</b>나무가 자라기까지 5년이 걸립니다.</p>
+                <p class="rq-s"><b>해결</b>나무는 남은 배출을 상쇄하는 쪽이고, 먼저 할 일은 배출을 줄이는 것입니다. 운전·전기·비행을 줄여 줄인 만큼을 기록해 두고, 남은 부분을 나무로 채우는 순서가 맞습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-notes">
+            <p>사람이 호흡으로 내보내는 이산화탄소는 식물이 흡수한 탄소가 다시 돌아가는 자연 순환의 일부입니다. 실제로 지구를 더 덥게 만드는 것은 화석연료를 태워 나오는 배출입니다.</p>
+            <p>수치는 평균적 추정치이며, 나무의 흡수량은 수종·나이·기후·대상지에 따라 달라집니다.</p>
+            <p class="src">계산 방법 — 배출량은 기준 배출량 × 나이, 나무 수는 배출량 ÷ 한 그루가 흡수하는 양입니다. 출처: 산림청·국립산림과학원 표준 탄소흡수량(30년생 소나무 6.6kg/년, 벌기령 60년까지 약 140.9kg), Global Carbon Project 2023(1인당 이산화탄소 11.4톤/년). 나무 한 그루(팔카타)의 흡수량은 보수적으로 잡았습니다 — 5년 90kg(인도네시아 재배지 5년생 탄소 24.53kg×3.67), 8년 200kg, 10년 320kg. 필리핀 민다나오 조사에서는 연 40~55kg(10년 400~560kg)까지 나오지만, 땅과 관리에 따라 편차가 커 낮은 쪽을 기준으로 삼았습니다. 호흡은 하루 약 1kg CO₂로 보는 일반적 추정치를 따랐습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="sr-only" id="c-summary" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>묘목에서 숲까지,<br>한 번에 이어서</h2>
+        <p>좋은 묘목을 기르는 일에서 시작해, 땅에 심고, 몇 해를 함께 가꾸는 일까지 그린테크가 맡습니다. 나무는 심는 날 완성되지 않고, 자라는 시간만큼 숲이 됩니다.</p>
+      </div>
+
+      <div class="do-grid">
+        <article class="do-card">
+          <div class="ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 31h18l-2.4 12.5H17.4L15 31Z"/>
+              <path d="M24 31V17"/>
+              <path d="M24 19c0-6.5-4.2-9.6-9.6-9.6C14.4 15.8 17.9 19 24 19Z"/>
+              <path d="M24 22.5c0-5.6 3.6-8.4 8.4-8.4 0 5.6-3.2 8.4-8.4 8.4Z"/>
+              <path d="M17 36h14"/>
+            </svg>
+          </div>
+          <h3>묘목 생산</h3>
+          <p>씨앗과 어린 나무를 길러, 땅에 내보낼 수 있는 묘목으로 키웁니다. 숲의 시작은 좋은 묘목입니다.</p>
+        </article>
+
+        <article class="do-card">
+          <div class="ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M24 34V16"/>
+              <path d="M24 18c0-6-3.9-9-9-9 0 6 3.3 9 9 9Z"/>
+              <path d="M24 25c0-6 3.9-9 9-9 0 6-3.3 9-9 9Z"/>
+              <path d="M6 38c5-3 11-3 18 0 7-3 13-3 18 0"/>
+              <path d="M4 44c6-2.6 13-2.6 20 0 7-2.6 14-2.6 20 0"/>
+            </svg>
+          </div>
+          <h3>식재와 관리</h3>
+          <p>심는 것에서 끝나지 않습니다. 자리를 잡을 때까지, 숲의 모양이 갖춰질 때까지 돌보고 가꿉니다.</p>
+        </article>
+
+        <article class="do-card">
+          <div class="ico">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 44V30l6-14 6 14v14"/>
+              <path d="M30 44V34l4.5-10L39 34v10"/>
+              <path d="M18 30h-0.1M34.5 34h-0.1"/>
+              <path d="M6 44h36"/>
+            </svg>
+          </div>
+          <h3>숲으로 남기기</h3>
+          <p>여러 해가 지나 자란 나무가 숲을 이루고, 그 숲이 오랜 시간 탄소를 품고 있습니다.</p>
+        </article>
+      </div>
+
+      <div class="do-note">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;color:var(--moss)" aria-hidden="true">
+          <path d="M12 21c5-2.2 8-6 8-11V5l-8-2-8 2v5c0 5 3 8.8 8 11Z"/>
+          <path d="M9 12l2.2 2.2L15.5 10"/>
+        </svg>
+        <p><strong>나무가 자라는 동안, 눈에 보이지 않는 일이 일어납니다.</strong> 잎과 줄기, 뿌리에는 대기 중의 이산화탄소가 탄소로 쌓입니다. 숲은 그렇게 탄소를 붙잡아 두는 그릇이 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band why" id="why">
+    <svg class="rings" viewBox="0 0 300 300" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="150" cy="150" r="22" stroke-width="1.4"/>
+      <circle cx="150" cy="150" r="40" stroke-width="1.1"/>
+      <circle cx="150" cy="150" r="60" stroke-width="1"/>
+      <circle cx="150" cy="150" r="82" stroke-width="1"/>
+      <circle cx="150" cy="150" r="106" stroke-width=".9"/>
+      <circle cx="150" cy="150" r="132" stroke-width=".8"/>
+      <circle cx="150" cy="150" r="148" stroke-width=".7"/>
+    </svg>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2>왜 나무인가</h2>
+      </div>
+      <p class="pull">탄소를 줄이는 일은<br>결국 <span>나무를 심는 일</span>에서 시작됩니다.</p>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>탄소 저감</h3>
+          <p>나무는 자라는 동안 이산화탄소를 흡수하고, 그 탄소를 몸 안에 오래 남깁니다. 숲을 조성하고 꾸준히 관리하는 일 자체가 탄소를 줄이는 일입니다.</p>
+        </div>
+        <div class="why-item">
+          <h3>함께하는 숲</h3>
+          <p>기업과 지자체가 함께하는 조림은 탄소 저감을 넘어, 지역의 경관과 일자리, 그리고 다음 세대가 누릴 그늘로 남습니다.</p>
+          <p>그린테크는 이런 사업을 함께 설계하고 수행합니다.</p>
+        </div>
+        <div class="why-item">
+          <h3>제도로 이어지는 가치</h3>
+          <p>숲이 흡수한 탄소는 산림탄소상쇄와 같은 제도를 통해 인정받을 수 있습니다. 그린테크는 사업과 대상지에 맞는 방식을 함께 검토합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band company" id="company">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2>필리핀에서 심고,<br>한국에서 잇습니다</h2>
+        <p>그린테크는 두 법인이 하나의 흐름으로 움직입니다. 필리핀의 GreenTech는 나무를 심고 가꾸는 현장을, 한국의 그린테크 코리아는 그 나무를 고객께 판매하고 공급하는 일을 맡습니다. 고객이 신청한 나무가 자라고 그 나무가 팔리면, 판매 수익금이 다시 고객에게 돌아오면서 한 바퀴가 닫힙니다.</p>
+      </div>
+
+      <div class="axis-grid">
+        <article class="axis axis-field">
+          <span class="axis-k">현장 · 필리핀</span>
+          <h3>GreenTech</h3>
+          <p>묘목을 심고, 자리를 잡을 때까지 가꿉니다. 조림수는 약 5년, 야자수는 약 3년 자란 뒤 벌목·수확 시점을 맞습니다.</p>
+        </article>
+        <article class="axis axis-sale">
+          <span class="axis-k">판매 · 정산 · 한국</span>
+          <h3>그린테크 코리아</h3>
+          <p>다 자란 나무를 고객께 판매하고 공급합니다. 판매로 생긴 수익금을 고객에게 돌려드리는 일도 한국에서 맡습니다.</p>
+        </article>
+      </div>
+
+      <figure class="loop">
+        <figcaption class="loop-k">사업 구조 · 한 바퀴</figcaption>
+
+        <svg class="loop-svg loop-wide" viewBox="0 0 1000 430" role="img" aria-labelledby="loopw-t">
+          <title id="loopw-t">고객이 나무를 신청하면 GreenTech가 심고 가꾸고, 조림수는 약 5년·야자수는 약 3년 뒤 벌목·수확하여 그린테크 코리아가 판매·공급하고, 판매 수익금 중 고객 몫을 정산하는 순환 구조</title>
+
+          <rect x="232" y="72" width="536" height="236" rx="22" style="fill:var(--accent)" opacity=".06"/>
+          <rect x="232" y="72" width="536" height="236" rx="22" fill="none" style="stroke:var(--accent)" stroke-opacity=".26" stroke-width="1" stroke-dasharray="3 6"/>
+          <text x="500" y="94" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2.2" style="fill:var(--accent)">필리핀 · 현장</text>
+
+          <rect x="804" y="72" width="172" height="236" rx="22" style="fill:var(--moss)" opacity=".07"/>
+          <rect x="804" y="72" width="172" height="236" rx="22" fill="none" style="stroke:var(--moss)" stroke-opacity=".3" stroke-width="1" stroke-dasharray="3 6"/>
+          <text x="892" y="94" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" style="fill:var(--moss)">한국 · 판매·정산</text>
+
+          <path d="M150 150 H238" fill="none" style="stroke:var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M246 150 237 144.8 237 155.2Z" style="fill:var(--accent)"/>
+          <text x="200" y="132" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--accent)">나무 신청</text>
+          <text x="200" y="172" text-anchor="middle" font-size="10" style="fill:var(--ink-faint)">참여 · 구매</text>
+
+          <circle cx="100" cy="150" r="46" style="fill:var(--paper);stroke:var(--line)" stroke-width="1.4"/>
+          <g transform="translate(82 132) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-soft)">
+            <circle cx="12" cy="7.6" r="3.2"/>
+            <path d="M5.8 20C6.3 16.3 8.8 14.1 12 14.1 15.2 14.1 17.7 16.3 18.2 20"/>
+          </g>
+          <text x="100" y="228" text-anchor="middle" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="15" font-weight="600" style="fill:var(--ink)">고객</text>
+          <text x="100" y="251" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">개인 · 기업 고객</text>
+
+          <path d="M354 150 H438" fill="none" style="stroke:var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M446 150 437 144.8 437 155.2Z" style="fill:var(--moss)"/>
+          <text x="400" y="132" text-anchor="middle" font-size="11" style="fill:var(--moss)">생육</text>
+
+          <circle cx="300" cy="150" r="46" style="fill:var(--paper);stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.6"/>
+          <g transform="translate(282 132) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M12 20.5v-7.2"/>
+            <path d="M12 14.2c0-3.9-2.7-5.9-6.2-5.9 0 3.9 2.3 5.9 6.2 5.9Z"/>
+            <path d="M12 16.4c0-3.3 2.6-5.1 6-5.1 0 3.3-2.2 5.1-6 5.1Z"/>
+            <path d="M6.6 20.5h10.8"/>
+          </g>
+          <text x="300" y="228" text-anchor="middle" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="14" font-weight="600" style="fill:var(--ink)">GreenTech</text>
+          <text x="300" y="251" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">묘목 심기 · 가꾸기</text>
+
+          <path d="M554 150 H638" fill="none" style="stroke:var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M646 150 637 144.8 637 155.2Z" style="fill:var(--moss)"/>
+          <text x="600" y="132" text-anchor="middle" font-size="11" style="fill:var(--moss)">다 자란 뒤</text>
+
+          <circle cx="500" cy="150" r="46" style="fill:var(--paper);stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.6"/>
+          <g transform="translate(482 132) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M12 3.4 16.4 9.6h-2.5L18 16H6l4.1-6.4H7.6Z"/>
+            <path d="M12 16v4.5"/>
+            <path d="M7 20.5h10"/>
+          </g>
+          <text x="500" y="228" text-anchor="middle" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="14" font-weight="600" style="fill:var(--ink)">나무가 자람</text>
+          <text x="500" y="251" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">조림수 약 5년</text>
+          <text x="500" y="269" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">야자수 약 3년</text>
+
+          <path d="M754 150 H830" fill="none" style="stroke:var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M838 150 829 144.8 829 155.2Z" style="fill:var(--moss)"/>
+          <text x="776" y="132" text-anchor="middle" font-size="10.5" style="fill:var(--moss)">판매·공급</text>
+
+          <circle cx="700" cy="150" r="46" style="fill:var(--paper);stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.6"/>
+          <g transform="translate(682 132) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M5 13v5.4c0 2.2 3.1 3.4 7 3.4 3.9 0 7-1.2 7-3.4V13"/>
+            <ellipse cx="12" cy="13" rx="7" ry="3.4"/>
+            <ellipse cx="12" cy="13" rx="3.2" ry="1.5"/>
+          </g>
+          <text x="700" y="228" text-anchor="middle" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="14" font-weight="600" style="fill:var(--ink)">벌목 · 수확</text>
+          <text x="700" y="251" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">다 자란 나무를 거둠</text>
+
+          <circle cx="890" cy="150" r="46" style="fill:var(--paper);stroke:var(--moss)" stroke-width="1.8"/>
+          <g transform="translate(872 132) scale(1.5)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--moss)">
+            <path d="M4 8.4 12 4.4l8 4v7.2l-8 4-8-4Z"/>
+            <path d="M4 8.4 12 12.4l8-4"/>
+            <path d="M12 12.4v7.2"/>
+          </g>
+          <text x="890" y="228" text-anchor="middle" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="13" font-weight="600" style="fill:var(--ink)">그린테크 코리아</text>
+          <text x="890" y="251" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">판매 · 공급</text>
+          <text x="890" y="269" text-anchor="middle" font-size="11.5" style="fill:var(--ink-soft)">수익금 정산</text>
+
+          <path d="M890 286 L890 344 Q890 368 862 368 L160 368 Q36 368 36 246 L36 150 L54 150" fill="none" style="stroke:var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54 150 45 144.8 45 155.2Z" style="fill:var(--accent)"/>
+          <rect x="373" y="325" width="254" height="27" rx="13.5" style="fill:var(--paper-2);stroke:var(--accent)" stroke-opacity=".35"/>
+          <text x="500" y="343" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--accent)">판매 수익금 → 고객 몫 정산</text>
+        </svg>
+
+        <svg class="loop-svg loop-narrow" viewBox="0 0 380 690" role="img" aria-labelledby="loopn-t">
+          <title id="loopn-t">고객이 나무를 신청하면 GreenTech가 심고 가꾸고, 조림수는 약 5년·야자수는 약 3년 뒤 벌목·수확하여 그린테크 코리아가 판매·공급하고, 판매 수익금 중 고객 몫을 정산하는 순환 구조</title>
+
+          <rect x="40" y="146" width="292" height="320" rx="18" style="fill:var(--accent)" opacity=".06"/>
+          <rect x="40" y="146" width="292" height="320" rx="18" fill="none" style="stroke:var(--accent)" stroke-opacity=".26" stroke-width="1" stroke-dasharray="3 6"/>
+          <text x="320" y="168" text-anchor="end" font-size="11.5" font-weight="700" letter-spacing="1.6" style="fill:var(--accent)">필리핀 · 현장</text>
+
+          <rect x="40" y="484" width="292" height="100" rx="18" style="fill:var(--moss)" opacity=".07"/>
+          <rect x="40" y="484" width="292" height="100" rx="18" fill="none" style="stroke:var(--moss)" stroke-opacity=".3" stroke-width="1" stroke-dasharray="3 6"/>
+          <text x="320" y="506" text-anchor="end" font-size="11.5" font-weight="700" letter-spacing="1.2" style="fill:var(--moss)">한국 · 판매·정산</text>
+
+          <path d="M76 108 V144" fill="none" style="stroke:var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M76 152 70.2 143.4 81.8 143.4Z" style="fill:var(--accent)"/>
+          <rect x="124" y="122" width="58" height="20" rx="10" style="fill:var(--paper-2);stroke:var(--accent)" stroke-opacity=".4"/>
+          <text x="133" y="136" font-size="11.2" font-weight="600" style="fill:var(--accent)">나무 신청</text>
+
+          <circle cx="76" cy="74" r="30" style="fill:var(--paper);stroke:var(--line)" stroke-width="1.4"/>
+          <g transform="translate(64 62)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-soft)">
+            <circle cx="12" cy="7.6" r="3.2"/>
+            <path d="M5.8 20C6.3 16.3 8.8 14.1 12 14.1 15.2 14.1 17.7 16.3 18.2 20"/>
+          </g>
+          <text x="124" y="79" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="16" font-weight="600" style="fill:var(--ink)">고객</text>
+          <text x="124" y="99" font-size="13" style="fill:var(--ink-soft)">개인 · 기업 고객</text>
+
+          <path d="M76 220 V256" fill="none" style="stroke:var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M76 264 70.2 255.4 81.8 255.4Z" style="fill:var(--moss)"/>
+          <rect x="124" y="236" width="38" height="20" rx="10" style="fill:var(--paper-2);stroke:var(--moss)" stroke-opacity=".4"/>
+          <text x="133" y="250" font-size="11.2" font-weight="600" style="fill:var(--moss)">생육</text>
+
+          <circle cx="76" cy="186" r="30" style="fill:var(--paper);stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.6"/>
+          <g transform="translate(64 174)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M12 20.5v-7.2"/>
+            <path d="M12 14.2c0-3.9-2.7-5.9-6.2-5.9 0 3.9 2.3 5.9 6.2 5.9Z"/>
+            <path d="M12 16.4c0-3.3 2.6-5.1 6-5.1 0 3.3-2.2 5.1-6 5.1Z"/>
+            <path d="M6.6 20.5h10.8"/>
+          </g>
+          <text x="124" y="191" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="16" font-weight="600" style="fill:var(--ink)">GreenTech</text>
+          <text x="124" y="211" font-size="13" style="fill:var(--ink-soft)">묘목 심기 · 가꾸기</text>
+
+          <path d="M76 332 V368" fill="none" style="stroke:var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M76 376 70.2 367.4 81.8 367.4Z" style="fill:var(--moss)"/>
+          <rect x="124" y="350" width="62" height="20" rx="10" style="fill:var(--paper-2);stroke:var(--moss)" stroke-opacity=".4"/>
+          <text x="133" y="364" font-size="11.2" font-weight="600" style="fill:var(--moss)">다 자란 뒤</text>
+
+          <circle cx="76" cy="298" r="30" style="fill:var(--paper);stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.6"/>
+          <g transform="translate(64 286)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M12 3.4 16.4 9.6h-2.5L18 16H6l4.1-6.4H7.6Z"/>
+            <path d="M12 16v4.5"/>
+            <path d="M7 20.5h10"/>
+          </g>
+          <text x="124" y="303" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="16" font-weight="600" style="fill:var(--ink)">나무가 자람</text>
+          <text x="124" y="323" font-size="13" style="fill:var(--ink-soft)">조림수 약 5년</text>
+          <text x="124" y="341" font-size="13" style="fill:var(--ink-soft)">야자수 약 3년</text>
+
+          <path d="M76 444 V480" fill="none" style="stroke:var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M76 488 70.2 479.4 81.8 479.4Z" style="fill:var(--moss)"/>
+          <rect x="124" y="456" width="64" height="20" rx="10" style="fill:var(--paper-2);stroke:var(--moss)" stroke-opacity=".4"/>
+          <text x="133" y="470" font-size="11.2" font-weight="600" style="fill:var(--moss)">판매·공급</text>
+
+          <circle cx="76" cy="410" r="30" style="fill:var(--paper);stroke:var(--accent)" stroke-opacity=".5" stroke-width="1.6"/>
+          <g transform="translate(64 398)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+            <path d="M5 13v5.4c0 2.2 3.1 3.4 7 3.4 3.9 0 7-1.2 7-3.4V13"/>
+            <ellipse cx="12" cy="13" rx="7" ry="3.4"/>
+            <ellipse cx="12" cy="13" rx="3.2" ry="1.5"/>
+          </g>
+          <text x="124" y="415" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="16" font-weight="600" style="fill:var(--ink)">벌목 · 수확</text>
+          <text x="124" y="435" font-size="13" style="fill:var(--ink-soft)">다 자란 나무를 거둠</text>
+
+          <circle cx="76" cy="522" r="30" style="fill:var(--paper);stroke:var(--moss)" stroke-width="1.8"/>
+          <g transform="translate(64 510)" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--moss)">
+            <path d="M4 8.4 12 4.4l8 4v7.2l-8 4-8-4Z"/>
+            <path d="M4 8.4 12 12.4l8-4"/>
+            <path d="M12 12.4v7.2"/>
+          </g>
+          <text x="124" y="527" font-family="Hahmlet, Pretendard, Georgia, serif" font-size="15.5" font-weight="600" style="fill:var(--ink)">그린테크 코리아</text>
+          <text x="124" y="547" font-size="13" style="fill:var(--ink-soft)">판매 · 공급</text>
+          <text x="124" y="565" font-size="13" style="fill:var(--ink-soft)">수익금 정산</text>
+
+          <path d="M76 556 C76 600 92 616 118 616 L296 616 C326 616 340 600 340 570 L340 54 C340 28 322 16 292 16 L76 16 L76 40" fill="none" style="stroke:var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M76 44 69.6 35.4 82.4 35.4Z" style="fill:var(--accent)"/>
+          <text transform="translate(354 300) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--accent)">판매 수익금 중 고객 몫을 정산</text>
+        </svg>
+
+        <div class="loop-legend">
+          <span><i class="lg-line money"></i>돈의 흐름 — 신청, 판매 수익금 정산</span>
+          <span><i class="lg-line"></i>나무의 흐름 — 심기 · 생육 · 수확 · 판매</span>
+          <span><i class="lg-zone"></i>필리핀 · 현장</span>
+          <span><i class="lg-zone kr"></i>한국 · 판매·정산</span>
+        </div>
+
+        <div class="loop-notes">
+          <p>벌목·수확 시점은 수종과 생육 기간에 따르며, 대상지와 계약에 따라 달라집니다.</p>
+          <p>표시된 기간과 수익 구조는 계획 단계의 예상치이며, 실제 수익이나 정산을 보장하지 않습니다. 정산 시기와 조건은 수종·대상지·계약에 따라 정해집니다.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="business">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2>나무에서 수익이,<br>숲에서 가치가</h2>
+        <p>묘목을 기르고 심고 가꾸어 목재로 판매합니다. 여기에 숲이 흡수한 탄소가 탄소배출권으로 이어지는 구조가 붙습니다. 하나의 땅에서 세 갈래 수익이 함께 자랍니다.</p>
+      </div>
+
+      <ol class="flow">
+        <li class="step">
+          <span class="no">STEP 01</span>
+          <h3>묘목 생산</h3>
+          <p>좋은 묘목이 좋은 숲의 시작입니다. 기른 묘목은 우리 숲에 심고, 필요한 곳에 공급합니다.</p>
+          <span class="rev">수익 · 묘목 판매</span>
+        </li>
+        <li class="step">
+          <span class="no">STEP 02</span>
+          <h3>식재 · 관리</h3>
+          <p>기업·지자체와 함께 조림 사업을 수행하고, 심은 나무가 자리를 잡도록 관리합니다.</p>
+          <span class="rev">수익 · 조림·관리</span>
+        </li>
+        <li class="step">
+          <span class="no">STEP 03</span>
+          <h3>목재 판매</h3>
+          <p>다 자란 나무를 목재로 공급합니다. 심고 가꾼 시간이 그대로 값이 됩니다.</p>
+          <span class="rev">수익 · 목재</span>
+          <p class="grow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4-2.6-6-6-6 0 4 2.2 6 6 6Z"/><path d="M12 17c0-3.6 2.6-5.4 6-5.4 0 3.6-2.2 5.4-6 5.4Z"/></svg>
+            일반 조림수(팔카타)는 심고 약 5년, 야자수는 약 3년 뒤에 수확·판매 시점이 옵니다.
+          </p>
+        </li>
+
+        <li class="branch">
+          <span class="no">함께 자라는 수익</span>
+          <h3>탄소배출권</h3>
+          <p>숲이 흡수한 탄소는 산림탄소상쇄 등 제도를 통해 인정받을 수 있습니다. 나무를 심는 사업이 탄소를 줄이는 사업이 되고, 그 가치가 다시 숲으로 돌아오는 구조입니다.</p>
+          <span class="rev">수익 · 탄소배출권</span>
+        </li>
+      </ol>
+
+      <p class="flow-note">숲의 탄소 흡수량과 배출권 인정 여부는 수종, 대상지, 사업 방식에 따라 달라집니다. 사업을 준비할 때 함께 확인해 드립니다.</p>
+
+      <div class="species">
+        <p class="species-k">우리가 기르는 두 가지 나무</p>
+        <div class="species-grid">
+          <article class="sp-card">
+            <div class="sp-ico">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M24 28V9"/>
+                <path d="M24 11c0-6.4-4.4-8.6-8.8-8.2 1 5.6 4.1 8.2 8.8 8.2Z"/>
+                <path d="M24 16.5c0-5.4 3.9-7.4 8-7-.8 4.7-3.6 7-8 7Z"/>
+                <path d="M12 40h24"/>
+                <path d="M14 40v-4.4h20V40"/>
+                <path d="M16.5 35.6v-3.4h15v3.4"/>
+              </svg>
+            </div>
+            <div class="sp-head">
+              <h3>팔카타</h3>
+              <span class="sp-tag">일반 조림수 · 속성수</span>
+            </div>
+            <p>필리핀 현지명 <b>팔카타</b>. 학명은 Falcataria moluccana로, 세계에서 가장 빨리 자라는 나무 중 하나로 알려져 있습니다. 습한 열대에서는 1년에 7m까지 자란 사례가 있습니다.</p>
+            <p>필리핀에서는 심고 약 5년 뒤 벌목해 <b>합판·베니어</b>의 재료로 씁니다. 2023년 필리핀 원목 생산의 약 71%(약 450천 m³)가 팔카타였고, 합판·베니어·펄프·경량 건축자재·연료로 쓰입니다.</p>
+            <p class="sp-note">필리핀은 국내 목재 수요를 국내 생산과 수입으로 함께 충당하는 나라이고, 목재 가공공장이 215곳(약 80%가 남부) 있습니다.<span>USDA FAS, Philippine Wood Products Report, 2025</span></p>
+          </article>
+
+          <article class="sp-card">
+            <div class="sp-ico">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M26 42c-1.2-8.6-.6-16.2 1.2-23.6"/>
+                <path d="M27.2 16.4C23 11.2 17.2 10.6 11 13.6c3.6 4.6 8.8 5.8 16.2 2.8Z"/>
+                <path d="M27.2 16.4c.8-6.6 5-10.2 12-10.6-1 6.4-5 10-12 10.6Z"/>
+                <path d="M27.2 16.4c-2-5.4-.8-10.2 3-13.8"/>
+                <circle cx="21.4" cy="19.6" r="2.1"/>
+                <circle cx="26.2" cy="21.2" r="2.1"/>
+                <circle cx="23.6" cy="24.4" r="2.1"/>
+                <path d="M7 42h34"/>
+              </svg>
+            </div>
+            <div class="sp-head">
+              <h3>코코넛 야자</h3>
+              <span class="sp-tag">야자수 · 생육 약 3년</span>
+            </div>
+            <p>야자수는 목재로도 팔 수 있지만, 열매와 그 가공품으로도 판매할 수 있습니다. 한 그루에서 여러 갈래의 판매처가 생기는 나무입니다.</p>
+            <ul class="sp-uses">
+              <li><b>코코넛 워터</b><span>열매 속의 음용수</span></li>
+              <li><b>코코넛 칩</b><span>열매 속을 가공한 식품·재료</span></li>
+              <li><b>껍질 연료 · 코코피트</b><span>껍질을 태우는 연료, 가공해서 쓰는 배지</span></li>
+              <li><b>코코넛 식초</b><span>일부 지역에서 발효 가공품으로 판매</span></li>
+            </ul>
+            <p class="sp-note">용도가 여럿이라 수익원을 나눌 수 있습니다. 어느 용도가 얼마의 값이 될지는 그때의 시장 가격에 따릅니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="revenue">
+        <p class="rn-k">수익 구조 · 금액에 대하여</p>
+        <h3>금액은 그때의 시장 가격으로</h3>
+        <dl>
+          <div>
+            <dt>팔카타 · 일반 조림수 · 생육 약 5년</dt>
+            <dd>심고 약 5년 뒤 벌목해 합판·베니어용 목재로 판매합니다. 판매 금액은 그 시점의 목재 시장 가격과 생육 상태에 따라 정해지므로, 페이지에 숫자로 적어 두지 않고 상담할 때 그 시점의 시장 가격을 기준으로 안내드립니다.</dd>
+          </div>
+          <div>
+            <dt>코코넛 야자 · 생육 약 3년</dt>
+            <dd>열매와 가공품, 목재까지 여러 갈래로 판매할 수 있습니다. 참여 금액과 정산 방식도 그 시점의 시장 가격과 계약 조건을 함께 보고 안내드립니다.</dd>
+          </div>
+        </dl>
+        <p class="small">이 페이지에 적힌 기간과 구조는 계획 단계의 예상치이며, 실제 수익이나 정산을 보장하지 않습니다. 수익과 정산 조건은 수종·대상지·계약과 시장 상황에 따라 달라지고, 묘목 원가와 관리 비용은 별도로 정해집니다.</p>
+      </div>
+    </div>
+  </section>
+
+<section class="band signup" id="signup">
+  <div class="wrap">
+    <div class="signup-grid">
+      <div class="signup-intro">
+        <div class="sec-head">
+          <span class="sec-no">06</span>
+          <h2>심을 나무를<br>신청해 주세요</h2>
+          <p>심고 싶은 나무의 종류와 그루 수를 남겨 주세요. 그루 수가 곧 앞으로 함께 심을 나무의 양이 됩니다. 접수해 주시면 확인하는 대로 연락드려 식재 일정과 조건을 안내합니다.</p>
+        </div>
+        <ul class="grow-facts">
+          <li>
+            <span class="y">5년</span>
+            <span class="l">일반 조림수 · 심고 나서 약 5년 자란 뒤 수확·판매 시점이 옵니다.</span>
+          </li>
+          <li>
+            <span class="y">3년</span>
+            <span class="l">야자수 · 심고 나서 약 3년 자란 뒤, 4년 차에 수확·판매 시점이 옵니다.</span>
+          </li>
+        </ul>
+        <p class="signup-fine">이 신청서가 회원가입을 겸합니다. 지금은 신청 접수 단계이고, 이 화면에서는 결제가 이루어지지 않습니다.</p>
+      </div>
+
+      <div class="form-card">
+        <form class="signup-form" id="signup-form" novalidate>
+          <div class="form-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 3h10l-1.2 7.5c-.2 1.4-1.4 2.5-2.9 2.5h-1.8c-1.5 0-2.7-1.1-2.9-2.5L7 3Z"/>
+              <path d="M12 13v8"/>
+              <path d="M12 17c0-3-2-4.5-4.6-4.5 0 3 1.7 4.5 4.6 4.5Z"/>
+            </svg>
+            <div>
+              <div class="fh-t">나무 신청서</div>
+              <div class="fh-s">필수 항목은 이름 · 연락처 · 수종 · 그루 수 · 동의입니다</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="f-name">이름</label>
+            <input type="text" id="f-name" name="name" maxlength="40" placeholder="성함을 적어 주세요" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="f-phone">연락처 <span class="opt">전화번호</span></label>
+            <input type="tel" id="f-phone" name="phone" maxlength="25" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="f-email">이메일 <span class="opt">선택</span></label>
+            <input type="email" id="f-email" name="email" maxlength="100" placeholder="name@example.com" autocomplete="email" inputmode="email">
+          </div>
+
+          <div class="field">
+            <span class="lbl" id="lbl-species">수종 <span class="opt">신청할 나무</span></span>
+            <div class="species" role="radiogroup" aria-labelledby="lbl-species">
+              <label class="is-on">
+                <input type="radio" name="tree_type" value="standard" checked>
+                <svg class="t-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2 16 9h-2.2l4 7h-2.6L20 22H4l4.6-6H6l4-7H7.8Z"/>
+                </svg>
+                <span class="t-body">
+                  <span class="t-name">일반 조림수 <span class="yr">약 5년</span></span>
+                  <span class="t-desc">팔카타 — 빨리 자라는 속성수. 심고 약 5년 뒤 합판·베니어용 목재로 판매하며, 가격은 그때의 시장 가격에 따릅니다.</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="tree_type" value="palm">
+                <svg class="t-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13.4 20c-.6-4.3-.3-8.1.6-11.8"/>
+                  <path d="M14 8.2C11.9 5.6 9 5.3 5.9 6.8c1.8 2.3 4.4 2.9 8.1 1.4Z"/>
+                  <path d="M14 8.2c.4-3.3 2.5-5.1 6-5.3-.5 3.2-2.5 5-6 5.3Z"/>
+                  <path d="M14 8.2c-1-2.7-.4-5.1 1.5-6.9"/>
+                  <path d="M3.5 21h18"/>
+                </svg>
+                <span class="t-body">
+                  <span class="t-name">야자수 <span class="yr">약 3년</span></span>
+                  <span class="t-desc">코코넛 야자 — 열매와 가공품으로도 판매해 수익원을 나눌 수 있습니다. 참여 금액은 상담할 때 안내드립니다.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="f-count">그루 수 <span class="opt">1그루 이상</span></label>
+            <input type="number" id="f-count" name="tree_count" min="1" max="10000" step="1" value="1" inputmode="numeric">
+            <p class="count-hint" id="grow-hint"></p>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="f-interest">관심 분야 <span class="opt">선택</span></label>
+            <select id="f-interest" name="interest">
+              <option value="">선택하지 않음</option>
+              <option value="조림·탄소상쇄">조림 · 탄소상쇄</option>
+              <option value="묘목 구매">묘목 구매</option>
+              <option value="목재">목재</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="f-message">한 줄 문의 <span class="opt">선택</span></label>
+            <input type="text" id="f-message" name="message" maxlength="300" placeholder="궁금한 점이 있으면 한 줄로 적어 주세요">
+          </div>
+
+          <div class="consent">
+            <p class="c-t">개인정보 수집·이용 안내 (필수)</p>
+            <ul>
+              <li>수집 항목 — 이름, 연락처, 이메일(입력한 경우), 수종과 그루 수</li>
+              <li>수집 목적 — 나무 신청 접수 및 상담 회신</li>
+              <li>보유 기간 — 회수 요청 시까지 또는 1년</li>
+            </ul>
+            <label class="check" for="f-consent">
+              <input type="checkbox" id="f-consent" name="consent">
+              <span>위 내용을 확인했고, 개인정보 수집·이용에 동의합니다.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn" id="f-submit">
+            신청 접수하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="receipt" id="receipt" hidden aria-live="polite">
+          <div class="stamp" aria-hidden="true">접수</div>
+          <div>
+            <h3>접수되었습니다</h3>
+            <p class="r-sum" id="r-sum"></p>
+          </div>
+          <dl id="r-detail"></dl>
+          <p class="r-note">지금은 신청 접수 단계이며 결제는 없습니다. 실제 식재 일정과 조건은 계약에 따라 정해집니다.</p>
+          <button type="button" class="linkbtn" id="r-again">한 번 더 신청하기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="risk" id="risk">
+      <p class="risk-k">알아 두실 점</p>
+      <h3>투자에는 위험이 따릅니다</h3>
+      <ol class="risk-list">
+        <li>원금이 보장되지 않습니다. 나무가 자라고 판매되는 결과에 따라 손실이 생길 수 있습니다.</li>
+        <li>나무의 생육은 기후와 병해충, 태풍 같은 자연재해의 영향을 받아 예상과 달라질 수 있습니다.</li>
+        <li>목재와 코코넛 가격은 시장 상황에 따라 오르내리며, 수익도 그 가격을 따릅니다.</li>
+        <li>회수 시점은 수종의 생육 기간과 계약 조건에 따르며, 중도 해지나 환급 조건은 계약에서 정합니다.</li>
+        <li>이 페이지의 수치는 계획 단계의 예상치이며, 투자 권유나 수익 보장이 아닙니다. 실제 조건은 상담과 계약으로 정해집니다.</li>
+        <li>투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.</li>
+      </ol>
+      <p class="risk-note">이 안내는 일반적인 위험 고지입니다. 계약 전에 조건을 직접 확인하시기 바랍니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="sec-no">07</span>
+    <h2>함께 심을 땅을<br>찾고 계신가요</h2>
+    <p class="lead">기업의 탄소 저감 사업부터 지자체 조림, 묘목 공급까지. 규모와 상관없이 편하게 문의해 주세요.</p>
+
+    <div class="contact-grid">
+      <div class="info">
+        <dl>
+          <div>
+            <dt>상호</dt>
+            <dd>그린테크 코리아</dd>
+          </div>
+          <div>
+            <dt>주소</dt>
+            <dd>서울 서초구 논현로17길 20 3층</dd>
+          </div>
+          <div>
+            <dt>전화</dt>
+            <!-- 실제 번호가 정해지면 <a href="tel:...">로 감싼다 (지금은 임의 값이라 걸지 않음) -->
+            <dd>1234-1234</dd>
+          </div>
+          <div>
+            <dt>이메일</dt>
+            <dd>contact@greentech.co.kr</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="contact-card">
+        <p>묘목 공급, 조림 사업, 탄소 저감 사업에 대해 궁금한 점을 남겨 주세요. 확인하는 대로 연락드리겠습니다.</p>
+        <!-- 전화번호·이메일은 실제 값이 정해지면 위 연락처와 함께 교체 -->
+        <a class="btn" href="prompt:그린테크 홈페이지를 보고 상담 문의를 남기고 싶어요">
+          문의하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+        </a>
+        <small>전화나 메일로 문의해 주시면 확인하는 대로 연락드리겠습니다.</small>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="brand">그린테크</span>
+      <span>© 2026 그린테크 코리아 · 서울 서초구 논현로17길 20 3층</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("signup-form");
+  if (!form) return;
+
+  var receipt = document.getElementById("receipt");
+  var statusEl = document.getElementById("form-status");
+  var submitBtn = document.getElementById("f-submit");
+  var hint = document.getElementById("grow-hint");
+  var nameEl = document.getElementById("f-name");
+  var phoneEl = document.getElementById("f-phone");
+  var emailEl = document.getElementById("f-email");
+  var countEl = document.getElementById("f-count");
+  var interestEl = document.getElementById("f-interest");
+  var messageEl = document.getElementById("f-message");
+  var consentEl = document.getElementById("f-consent");
+  var speciesLabels = Array.prototype.slice.call(document.querySelectorAll(".species label"));
+
+  var YEARS = { standard: 5, palm: 3 };
+  var NAMES = { standard: "일반 조림수", palm: "야자수" };
+  var IDLE_LABEL = "신청 접수하기";
+  var SENDING_LABEL = "보내는 중…";
+
+  function species() {
+    var el = form.querySelector('input[name="tree_type"]:checked');
+    return el ? el.value : "standard";
+  }
+
+  function treeCount() {
+    var n = parseInt(countEl.value, 10);
+    return isFinite(n) ? n : 0;
+  }
+
+  function comma(n) {
+    try { return Number(n).toLocaleString("ko-KR"); } catch (e) { return String(n); }
+  }
+
+  function setStatus(msg) {
+    statusEl.textContent = msg || "";
+  }
+
+  function syncSpecies() {
+    for (var i = 0; i < speciesLabels.length; i++) {
+      var input = speciesLabels[i].querySelector("input");
+      if (input) speciesLabels[i].classList.toggle("is-on", input.checked);
+    }
+    updateHint();
+  }
+
+  function updateHint() {
+    var type = species();
+    var years = YEARS[type] || 5;
+    var n = treeCount();
+    if (n < 1) { hint.textContent = ""; return; }
+    var thisYear = new Date().getFullYear();
+    if (type === "palm") {
+      hint.textContent = NAMES.palm + " " + comma(n) + "그루 · 약 3년 생육 → " + (thisYear + 4) + "년경(4년 차) 수확·판매 예상";
+    } else {
+      hint.textContent = NAMES.standard + " " + comma(n) + "그루 · 약 " + years + "년 생육 → " + (thisYear + years) + "년경 수확·판매 예상";
+    }
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "tree_type") syncSpecies();
+  });
+  countEl.addEventListener("input", updateHint);
+  syncSpecies();
+
+  function validate() {
+    var errors = {};
+    if (!nameEl.value.trim()) errors.name = "이름을 입력해 주세요.";
+    var digits = phoneEl.value.replace(/[^0-9]/g, "");
+    if (!phoneEl.value.trim()) errors.phone = "연락처를 입력해 주세요.";
+    else if (digits.length < 7) errors.phone = "연락처를 숫자로 정확히 입력해 주세요.";
+    var mail = emailEl.value.trim();
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) errors.email = "이메일 주소 형식을 확인해 주세요.";
+    var n = treeCount();
+    if (!n || n < 1) errors.tree_count = "그루 수를 1그루 이상 입력해 주세요.";
+    else if (n > 10000) errors.tree_count = "그루 수는 10,000그루 이하로 입력해 주세요.";
+    if (!consentEl.checked) errors.consent = "개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.";
+    return errors;
+  }
+
+  var sending = false;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
+    setStatus("");
+
+    var errors = validate();
+    var order = ["name", "phone", "email", "tree_count", "consent"];
+    var target = null;
+    for (var i = 0; i < order.length; i++) {
+      if (errors[order[i]]) { target = order[i]; break; }
+    }
+    if (target) {
+      setStatus(errors[target]);
+      var field = target === "name" ? nameEl : target === "phone" ? phoneEl : target === "email" ? emailEl : target === "tree_count" ? countEl : consentEl;
+      try { field.focus(); } catch (err) {}
+      return;
+    }
+
+    var payload = {
+      name: nameEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      email: emailEl.value.trim(),
+      tree_type: species(),
+      tree_count: treeCount(),
+      interest: interestEl.value,
+      message: messageEl.value.trim(),
+      consent: true
+    };
+
+    sending = true;
+    var originalHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = SENDING_LABEL;
+
+    var done = function () {
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHTML;
+    };
+
+    var finish = function (ok, body) {
+      if (ok) { showReceipt(body.signup || {}, payload); return; }
+      var msg = "지금은 신청서를 보내지 못했습니다. 잠시 후 다시 시도하시거나 contact@greentech.co.kr 로 이름·연락처·수종·그루 수를 남겨 주세요.";
+      if (body && body.fields) {
+        for (var k in body.fields) {
+          if (Object.prototype.hasOwnProperty.call(body.fields, k) && body.fields[k]) { msg = body.fields[k]; break; }
+        }
+      } else if (body && body.error) {
+        msg = body.error + " 잠시 후 다시 시도하시거나 contact@greentech.co.kr 로 남겨 주세요.";
+      }
+      setStatus(msg);
+    };
+
+    try {
+      fetch("api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          return { res: res, body: body };
+        });
+      }).then(function (out) {
+        done();
+        finish(out.res.ok && out.body && out.body.ok === true, out.body);
+      }).catch(function () {
+        done();
+        finish(false, null);
+      });
+    } catch (err) {
+      done();
+      finish(false, null);
+    }
+  });
+
+  function showReceipt(info, sent) {
+    var label = info.species_label || NAMES[sent.tree_type] || "";
+    var n = info.tree_count || sent.tree_count;
+    var years = info.growth_years || YEARS[sent.tree_type] || 5;
+    var thisYear = new Date().getFullYear();
+
+    document.getElementById("r-sum").textContent =
+      label + " " + comma(n) + "그루를 신청하셨습니다. 확인하는 대로 연락드리겠습니다.";
+
+    var dl = document.getElementById("r-detail");
+    while (dl.firstChild) dl.removeChild(dl.firstChild);
+
+    var rows = [];
+    if (info.created_at) rows.push(["신청일", String(info.created_at).slice(0, 10).replace(/-/g, ".")]);
+    if (sent.tree_type === "palm") {
+      rows.push(["수확·판매 예상", (info.payout_expected_year || thisYear + 4) + "년경 · 4년 차(예상)"]);
+    } else {
+      rows.push(["수확·판매 예상", (info.growth_end_expected_year || thisYear + years) + "년경 · 약 " + years + "년 생육"]);
+    }
+    if (info.id) rows.push(["접수 번호", info.id]);
+
+    for (var i = 0; i < rows.length; i++) {
+      var dt = document.createElement("dt");
+      dt.textContent = rows[i][0];
+      var dd = document.createElement("dd");
+      dd.textContent = rows[i][1];
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+    }
+
+    form.hidden = true;
+    receipt.hidden = false;
+    setStatus("");
+    try { receipt.scrollIntoView({ block: "center" }); } catch (e) { try { receipt.scrollIntoView(); } catch (e2) {} }
+  }
+
+  document.getElementById("r-again").addEventListener("click", function () {
+    receipt.hidden = true;
+    form.hidden = false;
+    form.reset();
+    syncSpecies();
+    updateHint();
+    setStatus("");
+    try { form.scrollIntoView({ block: "start" }); } catch (e) {}
+  });
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var calc = document.getElementById("calc");
+  if (!calc) return;
+
+  /* 고정 수치 — 아래 값 외의 수치는 쓰지 않는다 */
+  var BREATH_KG_YEAR = 365;   /* 호흡: 하루 약 1kg CO2 */
+  var LIFE_KG_YEAR = 11400;   /* 생활 전체: 1인당 11.4톤/년 */
+  var TREE_LIFE_KG = 140.9;   /* 소나무 한 그루, 벌기령 60년까지 */
+  var TREE_YEAR_KG = 6.6;     /* 30년생 소나무 1년 흡수량 */
+  /* 벌목 주기별 한 그루 누적 흡수량(kg CO2). 보수적 하한 — 필리핀 민다나오 조사는 연 40~55kg */
+  var CYCLE_KG = { "5": 90, "8": 200, "10": 320 };
+  var FAL_PER_HA = 1250;      /* 헥타르당 식재 본수 */
+
+  var nowNum = document.getElementById("c-now");
+  var ageNum = document.getElementById("c-age-num");
+  var segBtns = Array.prototype.slice.call(calc.querySelectorAll(".seg button"));
+  var futTonEl = document.getElementById("c-fut-ton");
+  var pastTonEl = document.getElementById("c-past-ton");
+  var futYrsEl = document.getElementById("c-fut-yrs");
+  var pastYrsEl = document.getElementById("c-past-yrs");
+  var futTreeEl = document.getElementById("c-fut-tree");
+  var pastTreeEl = document.getElementById("c-past-tree");
+  var lifeLbl1 = document.getElementById("c-life-lbl");
+  var midEl = document.getElementById("c-mid");
+  var dualFill = document.getElementById("c-dual-fill");
+  var nowRangeEl = document.getElementById("c-now-range");
+  var ageRangeEl = document.getElementById("c-age-range");
+  var treeLifeEl = document.getElementById("c-tree-life");
+  var treeLifeW = document.getElementById("c-tree-life-w");
+  var treeYearEl = document.getElementById("c-tree-year");
+  var treeFalEl = document.getElementById("c-tree-fal");
+  var plantNum = document.getElementById("c-plant");
+  var plantRange = document.getElementById("c-plant-range");
+  var plantTonEl = document.getElementById("c-plant-ton");
+  var plantW = document.getElementById("c-plant-w");
+  var realLede = document.getElementById("c-real-lede");
+  var rs10 = document.getElementById("c-rs-10");
+  var rs30 = document.getElementById("c-rs-30");
+  var rs100 = document.getElementById("c-rs-100");
+  var treeFalW = document.getElementById("c-tree-fal-w");
+  var treeYearW = document.getElementById("c-tree-year-w");
+  var groveEl = document.getElementById("c-grove");
+  var groveK = document.getElementById("c-grove-k");
+  var summaryEl = document.getElementById("c-summary");
+
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {}
+
+  var state = { now: 50, age: 80, basis: "life", plant: 100, cycle: "10", painted: false };
+  var groveTrees = 0;
+  var cycleBtns = Array.prototype.slice.call(calc.querySelectorAll(".cycle button"));
+  var cycleLbl = document.getElementById("c-cycle-lbl");
+
+  function cycleKg() { return CYCLE_KG[state.cycle] || CYCLE_KG["10"]; }
+  var groveWidth = 0;
+
+  function clamp(n, lo, hi) { return n < lo ? lo : (n > hi ? hi : n); }
+
+  function comma(n) {
+    try { return Number(n).toLocaleString("ko-KR"); } catch (e) { return String(n); }
+  }
+
+  function kgFor(basis, years) {
+    return (basis === "breath" ? BREATH_KG_YEAR : LIFE_KG_YEAR) * years;
+  }
+
+  /* 큰 수는 보기 좋게 끊는다 */
+  function roundNice(n) {
+    if (!isFinite(n) || n <= 0) return 0;
+    if (n < 10) return Math.round(n);
+    if (n < 1000) return Math.round(n / 10) * 10;
+    if (n < 100000) return Math.round(n / 100) * 100;
+    return Math.round(n / 1000) * 1000;
+  }
+
+  /* 만 단위 병기: 6500 -> "6천5백", 138000 -> "13만 8천" */
+  function korean(n) {
+    n = Math.round(n);
+    if (!isFinite(n) || n < 1000) return "";
+    var man = Math.floor(n / 10000);
+    var rest = n % 10000;
+    var out = "";
+    if (man > 0) out += comma(man) + "만";
+    var s = "";
+    var cheon = Math.floor(rest / 1000);
+    var baek = Math.floor((rest % 1000) / 100);
+    var sip = Math.floor((rest % 100) / 10);
+    var il = rest % 10;
+    if (cheon) s += cheon + "천";
+    if (baek) s += baek + "백";
+    if (sip) s += sip + "십";
+    if (il) s += il;
+    if (s) out += (out ? " " : "") + s;
+    return out;
+  }
+
+  function fmtTon(t) {
+    if (t >= 100) return comma(Math.round(t));
+    if (t >= 10) return comma(Math.round(t * 10) / 10);
+    return comma(Math.round(t * 100) / 100);
+  }
+
+  function fmtTree(v) { return comma(Math.round(v)); }
+
+  function animate(el, to, fmt) {
+    var from = (el._v == null) ? 0 : el._v;
+    el._v = to;
+    el._run = (el._run || 0) + 1;
+    var run = el._run;
+    if (reduceMotion) { el.textContent = fmt(to); return; }
+    var start = null;
+    function step(ts) {
+      if (el._run !== run) return;
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / 620);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function setNum(el, to, fmt) {
+    if (!state.painted) { el._v = to; el.textContent = fmt(to); return; }
+    animate(el, to, fmt);
+  }
+
+  /* ---------- 나무 그림 ---------- */
+  var UNITS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000];
+  var HEIGHTS = [30, 38, 26, 34, 42, 28, 36, 32, 40, 27, 35, 31, 39, 29, 37, 33, 41, 26, 34, 30];
+
+  function drawGrove(trees) {
+    var n = Math.max(0, Math.round(trees));
+    var width = groveEl.clientWidth || 300;
+    groveWidth = width;
+    var maxIcons = clamp(Math.floor(width / 25), 4, 20);
+
+    var unit = 1;
+    var count = n;
+    if (n > 0) {
+      for (var i = 0; i < UNITS.length; i++) {
+        if (Math.ceil(n / UNITS[i]) <= maxIcons) { unit = UNITS[i]; break; }
+      }
+      count = Math.min(maxIcons, Math.ceil(n / unit));
+    } else {
+      count = 0;
+    }
+
+    while (groveEl.firstChild) groveEl.removeChild(groveEl.firstChild);
+    var frag = document.createDocumentFragment();
+    for (var j = 0; j < count; j++) {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 43");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      svg.style.setProperty("--h", HEIGHTS[j % HEIGHTS.length] + "px");
+      svg.style.setProperty("--d", (j * 26) + "ms");
+      svg.style.opacity = String(0.58 + (j % 4) * 0.13);
+      var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#lc-fir");
+      svg.appendChild(use);
+      frag.appendChild(svg);
+    }
+    groveEl.appendChild(frag);
+
+    if (n <= 0) groveK.textContent = "나이를 올리면 나무가 하나씩 늘어납니다.";
+    else if (unit === 1) groveK.textContent = "그림의 나무 한 그루가 실제 한 그루입니다.";
+    else groveK.textContent = "그림의 나무 한 그루가 실제 " + comma(unit) + "그루를 뜻합니다.";
+  }
+
+  /* ---------- 결과 그리기 ---------- */
+  function paint() {
+    var nowYears = state.now;
+    var futYears = Math.max(0, state.age - state.now);
+
+    var pastKg = kgFor(state.basis, nowYears);  /* 태어나서 지금까지 */
+    var futKg = kgFor(state.basis, futYears);   /* 지금부터 죽을 때까지 */
+    var allKg = pastKg + futKg;
+
+    var pastTons = pastKg / 1000;
+    var futTons = futKg / 1000;
+    var allTons = allKg / 1000;
+
+    var tLife = roundNice(allKg / TREE_LIFE_KG);
+    var tYear = roundNice(allKg / TREE_YEAR_KG);
+
+    setNum(pastTonEl, pastTons, fmtTon);
+    setNum(futTonEl, futTons, fmtTon);
+
+    pastYrsEl.textContent = comma(nowYears);
+    futYrsEl.textContent = comma(futYears);
+    lifeLbl1.textContent = comma(state.age);
+
+    pastTreeEl.textContent = "나무 약 " + comma(roundNice(pastKg / TREE_LIFE_KG)) + "그루";
+    futTreeEl.textContent = "나무 약 " + comma(roundNice(futKg / TREE_LIFE_KG)) + "그루";
+
+    midEl.textContent = "둘을 합치면 평생 약 " + fmtTon(allTons) + "톤입니다. 나무로 상쇄하려면 아래 나무 수만큼 필요합니다.";
+
+    setNum(treeLifeEl, tLife, fmtTree);
+    setNum(treeYearEl, tYear, fmtTree);
+    treeLifeW.textContent = tLife >= 1000 ? "약 " + korean(tLife) + " 그루" : "";
+    treeYearW.textContent = tYear >= 1000 ? "약 " + korean(tYear) + " 그루" : "";
+
+    var tFal = roundNice(allKg / cycleKg());
+    setNum(treeFalEl, tFal, fmtTree);
+    treeFalW.textContent = tFal >= 1000
+      ? "약 " + korean(tFal) + " 그루 · " + comma(Math.round(tFal / FAL_PER_HA * 10) / 10) + "헥타르"
+      : "";
+
+    groveTrees = tLife;
+    drawGrove(tLife);
+
+    summaryEl.textContent = "태어나서 지금까지 " + comma(nowYears) + "년 동안 약 " + fmtTon(pastTons)
+      + "톤, 지금부터 " + comma(state.age) + "세까지 " + comma(futYears) + "년 동안 약 " + fmtTon(futTons)
+      + "톤입니다. 합계 약 " + fmtTon(allTons) + "톤이며, 상쇄에는 나무 약 "
+      + comma(tLife) + "그루(60년 기준) 또는 약 " + comma(tYear) + "그루(1년 기준)가 필요합니다.";
+
+    paintPlant(allKg);
+
+    state.painted = true;
+  }
+
+  function paintPlant(totalKg) {
+    var n = Math.max(0, Math.round(state.plant));
+    var kg = n * cycleKg();
+    var tons = kg / 1000;
+    var share = totalKg > 0 ? Math.min(999, (kg / totalKg) * 100) : 0;
+    var ha = n / FAL_PER_HA;
+
+    setNum(plantTonEl, tons, fmtTon);
+    plantW.textContent = "평생 배출량의 약 " + (share >= 10 ? Math.round(share) : Math.round(share * 10) / 10)
+      + "% · " + (ha >= 1 ? comma(Math.round(ha * 10) / 10) : Math.round(ha * 100) / 100) + "헥타르";
+    var need = roundNice(totalKg / cycleKg());
+    var tonnes = Math.round(totalKg / 1000);
+    function step(pct) {
+      var trees = Math.round(totalKg * pct / 100 / cycleKg());
+      return "약 " + comma(roundNice(trees)) + "그루 · " + (Math.round(trees / FAL_PER_HA * 10) / 10) + "헥타르";
+    }
+    if (realLede) {
+      realLede.textContent = "평생 배출량을 100% 덮으려면 나무 약 " + comma(need) + "그루, "
+        + (Math.round(need / FAL_PER_HA * 10) / 10) + "헥타르가 필요합니다. 그만큼을 한 해에 심기는 어려우니, 10%·30%씩 나눠서 시작하는 편이 현실적입니다.";
+      rs10.textContent = step(10);
+      rs30.textContent = step(30);
+      rs100.textContent = step(100);
+    }
+
+    var pct = Math.min(100, (n / 20000) * 100);
+    plantRange.style.setProperty("--fill", pct.toFixed(1) + "%");
+  }
+
+  function setPlant(value) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) return;
+    state.plant = clamp(n, 0, 1000000);
+    plantNum.value = String(state.plant);
+    plantRange.value = String(Math.min(state.plant, 20000));
+    paint();
+  }
+
+  /* ---------- 입력 ---------- */
+  function syncFill() {
+    var a = (state.now / 120) * 100;
+    var b = (state.age / 120) * 100;
+    if (dualFill) {
+      dualFill.style.left = a.toFixed(2) + "%";
+      dualFill.style.width = Math.max(0, b - a).toFixed(2) + "%";
+    }
+    if (nowRangeEl) {
+      nowRangeEl.value = String(state.now);
+      nowRangeEl.setAttribute("aria-valuetext", "지금 나이 " + state.now + "세");
+      nowRangeEl.style.zIndex = state.now > 120 - 2 ? "3" : "1";
+    }
+    if (ageRangeEl) {
+      ageRangeEl.value = String(state.age);
+      ageRangeEl.setAttribute("aria-valuetext", "기대 수명 " + state.age + "세");
+      ageRangeEl.style.zIndex = state.age >= 120 - 2 ? "1" : "2";
+    }
+  }
+
+  function setNow(value) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) return;
+    state.now = clamp(n, 0, 120);
+    if (state.age < state.now + 1) state.age = Math.min(120, state.now + 1);
+    nowNum.value = String(state.now);
+    ageNum.value = String(state.age);
+    syncFill();
+    paint();
+  }
+
+  function setLife(value) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) return;
+    state.age = clamp(n, 0, 120);
+    if (state.age < state.now) {
+      state.now = state.age;
+      nowNum.value = String(state.now);
+    }
+    ageNum.value = String(state.age);
+    syncFill();
+    paint();
+  }
+
+  function setCycle(c) {
+    if (!CYCLE_KG[c]) return;
+    state.cycle = c;
+    for (var i = 0; i < cycleBtns.length; i++) {
+      cycleBtns[i].setAttribute("aria-checked", cycleBtns[i].getAttribute("data-cycle") === c ? "true" : "false");
+    }
+    if (cycleLbl) cycleLbl.textContent = c + "년";
+    var txt = calc.querySelectorAll(".c-cycle-txt");
+    for (var j = 0; j < txt.length; j++) txt[j].textContent = c + "년";
+    var km = calc.querySelectorAll(".c-cycle-kg");
+    for (var k = 0; k < km.length; k++) km[k].textContent = comma(CYCLE_KG[c]) + "kg";
+    paint();
+  }
+
+  for (var cb = 0; cb < cycleBtns.length; cb++) {
+    (function (btn) {
+      btn.addEventListener("click", function () { setCycle(btn.getAttribute("data-cycle")); });
+    })(cycleBtns[cb]);
+  }
+
+  function setBasis(basis) {
+    if (basis !== "breath" && basis !== "life") return;
+    state.basis = basis;
+    for (var i = 0; i < segBtns.length; i++) {
+      segBtns[i].setAttribute("aria-checked", segBtns[i].getAttribute("data-basis") === basis ? "true" : "false");
+    }
+    paint();
+  }
+
+  nowRangeEl.addEventListener("input", function () { setNow(nowRangeEl.value); });
+  nowRangeEl.addEventListener("change", function () { setNow(nowRangeEl.value); });
+
+  plantNum.addEventListener("input", function () {
+    if (plantNum.value === "") return;
+    setPlant(plantNum.value);
+  });
+  plantNum.addEventListener("change", function () {
+    if (plantNum.value === "") { plantNum.value = String(state.plant); return; }
+    setPlant(plantNum.value);
+  });
+  plantNum.addEventListener("blur", function () {
+    if (plantNum.value === "") { plantNum.value = String(state.plant); return; }
+    setPlant(plantNum.value);
+  });
+  plantRange.addEventListener("input", function () {
+    setPlant(plantRange.value);
+    plantRange.value = String(Math.min(state.plant, 20000));
+  });
+
+  nowNum.addEventListener("input", function () {
+    if (nowNum.value === "") return;
+    setNow(nowNum.value);
+  });
+  nowNum.addEventListener("change", function () {
+    if (nowNum.value === "") { nowNum.value = String(state.now); return; }
+    setNow(nowNum.value);
+  });
+  nowNum.addEventListener("blur", function () {
+    if (nowNum.value === "") { nowNum.value = String(state.now); return; }
+    setNow(nowNum.value);
+  });
+
+  ageRangeEl.addEventListener("input", function () { setLife(ageRangeEl.value); });
+  ageRangeEl.addEventListener("change", function () { setLife(ageRangeEl.value); });
+
+  ageNum.addEventListener("input", function () {
+    if (ageNum.value === "") return;
+    setLife(ageNum.value);
+  });
+  ageNum.addEventListener("change", function () {
+    if (ageNum.value === "") { ageNum.value = String(state.age); return; }
+    setLife(ageNum.value);
+  });
+  ageNum.addEventListener("blur", function () {
+    if (ageNum.value === "") { ageNum.value = String(state.age); return; }
+    setLife(ageNum.value);
+  });
+
+  for (var b = 0; b < segBtns.length; b++) {
+    (function (btn) {
+      btn.addEventListener("click", function () { setBasis(btn.getAttribute("data-basis")); });
+      btn.addEventListener("keydown", function (e) {
+        var k = e.key;
+        if (k !== "ArrowRight" && k !== "ArrowLeft" && k !== "ArrowDown" && k !== "ArrowUp") return;
+        e.preventDefault();
+        var i = segBtns.indexOf(btn);
+        var step = (k === "ArrowRight" || k === "ArrowDown") ? 1 : -1;
+        var next = segBtns[(i + step + segBtns.length) % segBtns.length];
+        setBasis(next.getAttribute("data-basis"));
+        next.focus();
+      });
+    })(segBtns[b]);
+  }
+
+  /* 화면 폭이 바뀌면 그림의 나무 수를 다시 맞춘다 */
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (groveEl.clientWidth > 0 && Math.abs(groveEl.clientWidth - groveWidth) > 20) {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () { drawGrove(groveTrees); }, 180);
+    }
+  });
+
+  /* ---------- 첫 그림 ---------- */
+  syncFill();
+  paint();
+
+  /* 처음 보이는 순간 한 번, 숫자가 굴러오르게 */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealed = false;
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          io.disconnect();
+          if (!revealed && state.now > 0) {
+            revealed = true;
+            pastTonEl._v = 0;
+            futTonEl._v = 0;
+            treeLifeEl._v = 0;
+            treeYearEl._v = 0;
+            paint();
+          }
+          return;
+        }
+      }
+    }, { threshold: 0.3 });
+    try { io.observe(calc); } catch (e) {}
+  }
+})();
+</script>
+
+</body>
+</html>
