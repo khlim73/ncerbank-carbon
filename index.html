@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>그린테크 — 나무를 심어, 탄소를 줄입니다</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <meta name="description" content="그린테크 코리아 — 묘목을 기르고 심고 가꾸어 숲을 만들고, 숲이 흡수한 탄소로 사회에 기여하는 회사입니다.">
 <style>
   :root{
@@ -36,8 +37,8 @@
 
     --ring:#2E6444;
 
-    --display:"Hahmlet","Pretendard",Georgia,serif;
-    --body:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --display:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --body:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 
     --radius:18px;
     --shadow:0 1px 0 rgba(23,37,28,.04), 0 18px 40px -28px rgba(23,37,28,.45);
@@ -1749,6 +1750,11 @@
     html{scroll-behavior:auto}
     *{transition:none !important}
   }
+
+/* ── Pretendard typography · tabular numerals (numeric tables · KPI · calculators · payout figures) ── */
+table, th, td, .num, .mono, .val, .amt, .total, .big, .qty,
+[class*="kpi"], [class*="calc"], [class*="stat"], [class*="price"], [class*="amount"], [class*="payout"],
+input[type="number"], select { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
